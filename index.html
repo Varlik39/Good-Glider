@@ -51,9 +51,9 @@
         <span class="nav-icon">🗓️</span>
         <span class="nav-label" data-i18n="nav_week"></span>
       </button>
-      <button class="nav-item" data-tab="month" type="button">
-        <span class="nav-icon">📆</span>
-        <span class="nav-label" data-i18n="nav_month"></span>
+      <button class="nav-item" data-tab="schedule" type="button">
+        <span class="nav-icon">🕒</span>
+        <span class="nav-label" data-i18n="nav_schedule"></span>
       </button>
       <button class="nav-item" data-tab="backlog" type="button">
         <span class="nav-icon">📥</span>
@@ -103,6 +103,45 @@
           <div class="modal-actions-right">
             <button type="button" class="btn-secondary" data-close="taskModal" id="btnCancelTask"></button>
             <button type="submit" class="btn-primary" id="btnSaveTask"></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Schedule Item Modal -->
+  <div id="scheduleModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="scheduleModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="scheduleModalTitle"></h2>
+        <button class="icon-btn" type="button" data-close="scheduleModal">✕</button>
+      </div>
+      <form id="scheduleForm" class="modal-form">
+        <input type="hidden" id="schedIdInput" />
+        <label class="field">
+          <span id="lblSchedTitle"></span>
+          <input type="text" id="schedTitleInput" required />
+        </label>
+        <div class="grid-2">
+          <label class="field">
+            <span id="lblSchedDay"></span>
+            <select id="schedDayInput"></select>
+          </label>
+          <label class="field">
+            <span id="lblSchedTime"></span>
+            <input type="time" id="schedTimeInput" />
+          </label>
+        </div>
+        <label class="field">
+          <span id="lblSchedRoom"></span>
+          <input type="text" id="schedRoomInput" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="deleteSchedBtn" class="btn-danger hidden"></button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn-secondary" data-close="scheduleModal" id="btnCancelSched"></button>
+            <button type="submit" class="btn-primary" id="btnSaveSched"></button>
           </div>
         </div>
       </form>

@@ -24,7 +24,7 @@ const I18N = {
     lang_btn: "UA",
     nav_day: "День",
     nav_week: "Неделя",
-    nav_month: "Месяц",
+    nav_schedule: "Расписание",
     nav_backlog: "Задачи",
     nav_settings: "Настройки",
     today: "Сегодня",
@@ -38,8 +38,21 @@ const I18N = {
     backlog_empty: "Список задач пуст",
     btn_add: "Добавить",
     week_title: "Неделя",
-    events_for_date: "СОБЫТИЯ: {date}",
-    selected_date: "Выбрано: {date}",
+    schedule_title: "Расписание",
+    schedule_subtitle: "Закинь своё расписание текстом или по дням недели",
+    paste_schedule_lbl: "Быстро закинуть расписание",
+    paste_schedule_desc: "Каждая строка — пункт. Пример: 08:30 Математика (каб. 12) или Пн 18:00 Зал",
+    paste_schedule_placeholder: "08:30 Математика\n09:25 Итальянский\n10:20 Английский",
+    btn_import_schedule: "Закинуть в день",
+    schedule_empty: "На этот день в расписании пока пусто",
+    to_tasks_btn: "В задачи",
+    added_to_tasks: "Добавлено в задачи на {date}",
+    new_sched_item: "Новый пункт расписания",
+    edit_sched_item: "Редактировать пункт",
+    lbl_sched_title: "Название / предмет / событие",
+    lbl_sched_day: "День недели",
+    lbl_sched_time: "Время",
+    lbl_sched_room: "Кабинет / место / заметка",
     new_task: "Новая задача",
     edit_task: "Редактировать задачу",
     lbl_title: "Название",
@@ -58,7 +71,7 @@ const I18N = {
     desc_theme: "Выбери стиль кнопок и акцентов",
     lbl_language: "Язык интерфейса",
     lbl_reset_data: "Сбросить все данные",
-    desc_reset_data: "Удалит задачи, категории и профили в браузере",
+    desc_reset_data: "Удалит задачи, расписание и профили в браузере",
     btn_reset: "Сбросить",
     confirm_reset: "Сбросить все данные планировщика?",
     default_profile: "Моё",
@@ -68,7 +81,7 @@ const I18N = {
     cat_health: "Визиты / Врачи",
     cat_home: "Дом / Личное",
     weekdays_short: ["вс", "пн", "вт", "ср", "чт", "пт", "сб"],
-    weekdays_cal: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"],
+    weekdays_mon: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
     months: [
       "январь", "февраль", "март", "апрель", "май", "июнь",
       "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"
@@ -82,7 +95,7 @@ const I18N = {
     lang_btn: "RU",
     nav_day: "День",
     nav_week: "Тиждень",
-    nav_month: "Місяць",
+    nav_schedule: "Розклад",
     nav_backlog: "Завдання",
     nav_settings: "Налаштування",
     today: "Сьогодні",
@@ -96,8 +109,21 @@ const I18N = {
     backlog_empty: "Список завдань порожній",
     btn_add: "Додати",
     week_title: "Тиждень",
-    events_for_date: "ПОДІЇ: {date}",
-    selected_date: "Обрано: {date}",
+    schedule_title: "Розклад",
+    schedule_subtitle: "Закинь свій розклад текстом або по днях тижня",
+    paste_schedule_lbl: "Швидко закинути розклад",
+    paste_schedule_desc: "Кожен рядок — пункт. Приклад: 08:30 Математика (каб. 12) або Пн 18:00 Зал",
+    paste_schedule_placeholder: "08:30 Математика\n09:25 Італійська\n10:20 Англійська",
+    btn_import_schedule: "Закинути у день",
+    schedule_empty: "На цей день у розкладі поки порожньо",
+    to_tasks_btn: "У завдання",
+    added_to_tasks: "Додано до завдань на {date}",
+    new_sched_item: "Новий пункт розкладу",
+    edit_sched_item: "Редагувати пункт",
+    lbl_sched_title: "Назва / предмет / подія",
+    lbl_sched_day: "День тижня",
+    lbl_sched_time: "Час",
+    lbl_sched_room: "Кабінет / місце / нотатка",
     new_task: "Нове завдання",
     edit_task: "Редагувати завдання",
     lbl_title: "Назва",
@@ -116,7 +142,7 @@ const I18N = {
     desc_theme: "Обери стиль кнопок та акцентів",
     lbl_language: "Мова інтерфейсу",
     lbl_reset_data: "Скинути всі дані",
-    desc_reset_data: "Видалить завдання, категорії та профілі в браузері",
+    desc_reset_data: "Видалить завдання, розклад та профілі в браузері",
     btn_reset: "Скинути",
     confirm_reset: "Скинути всі дані планувальника?",
     default_profile: "Моє",
@@ -126,7 +152,7 @@ const I18N = {
     cat_health: "Візити / Лікарі",
     cat_home: "Дім / Особисте",
     weekdays_short: ["нд", "пн", "вт", "ср", "чт", "пт", "сб"],
-    weekdays_cal: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"],
+    weekdays_mon: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"],
     months: [
       "січень", "лютий", "березень", "квітень", "травень", "червень",
       "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"
@@ -139,6 +165,7 @@ const I18N = {
 };
 
 const CATEGORY_KEYS = ["all", "study", "work", "health", "home"];
+const VALID_TABS = ["day", "week", "schedule", "backlog", "settings"];
 
 function pad2(n) {
   return String(n).padStart(2, "0");
@@ -153,6 +180,20 @@ function parseIsoDate(str) {
   return new Date(y, m - 1, d);
 }
 
+function getMondayIndex(isoStr) {
+  const d = parseIsoDate(isoStr);
+  return (d.getDay() + 6) % 7; // 0 = Пн .. 6 = Вс/Нд
+}
+
+function getNextDateForWeekday(monIdx) {
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const curIdx = (base.getDay() + 6) % 7;
+  const diff = (monIdx - curIdx + 7) % 7;
+  base.setDate(base.getDate() + diff);
+  return toIsoDate(base);
+}
+
 function createDefaultState(lang = "ru") {
   const dict = I18N[lang] || I18N.ru;
   const pid = "p_" + Date.now();
@@ -164,7 +205,8 @@ function createDefaultState(lang = "ru") {
     selectedDate: toIsoDate(new Date()),
     activeCategory: "all",
     profiles: [{ id: pid, name: dict.default_profile }],
-    tasks: []
+    tasks: [],
+    schedule: []
   };
 }
 
@@ -182,15 +224,17 @@ function loadState() {
       ? parsed.activeProfileId
       : profiles[0].id;
     const themeId = GRADIENT_THEMES.some((g) => g.id === parsed.themeId) ? parsed.themeId : "g01";
+    const mappedTab = parsed.tab === "month" ? "schedule" : parsed.tab;
     return {
       lang,
       themeId,
-      tab: ["day", "week", "month", "backlog", "settings"].includes(parsed.tab) ? parsed.tab : "day",
+      tab: VALID_TABS.includes(mappedTab) ? mappedTab : "day",
       activeProfileId,
       selectedDate: typeof parsed.selectedDate === "string" && parsed.selectedDate ? parsed.selectedDate : fallback.selectedDate,
       activeCategory: CATEGORY_KEYS.includes(parsed.activeCategory) ? parsed.activeCategory : "all",
       profiles,
-      tasks: Array.isArray(parsed.tasks) ? parsed.tasks : []
+      tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+      schedule: Array.isArray(parsed.schedule) ? parsed.schedule : []
     };
   } catch {
     return createDefaultState("ru");
@@ -198,6 +242,25 @@ function loadState() {
 }
 
 let state = loadState();
+let toastTimer = null;
+
+function showToast(msg) {
+  let toast = document.getElementById("miniToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "miniToast";
+    toast.className = "mini-toast";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.remove("hidden");
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => toast.classList.add("hidden"), 200);
+  }, 1800);
+}
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -245,15 +308,12 @@ function formatLongDate(isoStr) {
   return `${wd}, ${d.getDate()} ${monthGen}`;
 }
 
-function formatMonthYear(d) {
-  const dict = I18N[state.lang];
-  return state.lang === "uk"
-    ? `${dict.months[d.getMonth()]} ${d.getFullYear()} р.`
-    : `${dict.months[d.getMonth()]} ${d.getFullYear()}`;
-}
-
 function getProfileTasks() {
   return state.tasks.filter((item) => item.profileId === state.activeProfileId);
+}
+
+function getProfileSchedule() {
+  return state.schedule.filter((item) => item.profileId === state.activeProfileId);
 }
 
 function filterByCategory(list) {
@@ -269,8 +329,6 @@ function shiftPeriod(delta) {
   const cur = parseIsoDate(state.selectedDate);
   if (state.tab === "week") {
     cur.setDate(cur.getDate() + delta * 7);
-  } else if (state.tab === "month") {
-    cur.setMonth(cur.getMonth() + delta);
   } else {
     cur.setDate(cur.getDate() + delta);
   }
@@ -289,9 +347,10 @@ function getWeekDays(baseIso) {
   });
 }
 
-function renderTaskRow(task, container) {
+function renderTaskRow(task, container, idx = 0) {
   const row = document.createElement("div");
-  row.className = "task-item" + (task.done ? " done" : "");
+  row.className = "task-item anim-item" + (task.done ? " done" : "");
+  row.style.animationDelay = `${Math.min(idx * 35, 210)}ms`;
 
   const cb = document.createElement("input");
   cb.type = "checkbox";
@@ -345,7 +404,14 @@ function renderChrome() {
   });
 
   document.querySelectorAll(".nav-item").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.tab === state.tab);
+    const isActive = btn.dataset.tab === state.tab;
+    btn.classList.toggle("active", isActive);
+    const icon = btn.querySelector(".nav-icon");
+    if (icon && isActive) {
+      icon.classList.remove("nav-icon-pop");
+      void icon.offsetWidth;
+      icon.classList.add("nav-icon-pop");
+    }
   });
 
   const select = document.getElementById("profileSelect");
@@ -360,20 +426,25 @@ function renderChrome() {
 
   const catBar = document.getElementById("categoryBar");
   catBar.innerHTML = "";
-  CATEGORY_KEYS.forEach((key) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "cat-chip" + (state.activeCategory === key ? " active" : "");
-    btn.textContent = getCategoryLabel(key);
-    btn.addEventListener("click", () => {
-      state.activeCategory = key;
-      saveState();
-      render();
-    });
-    catBar.appendChild(btn);
-  });
+  const showCats = state.tab !== "schedule" && state.tab !== "settings";
+  catBar.classList.toggle("hidden", !showCats);
 
-  const showDateNav = state.tab === "day" || state.tab === "week" || state.tab === "month";
+  if (showCats) {
+    CATEGORY_KEYS.forEach((key) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-chip" + (state.activeCategory === key ? " active" : "");
+      btn.textContent = getCategoryLabel(key);
+      btn.addEventListener("click", () => {
+        state.activeCategory = key;
+        saveState();
+        render();
+      });
+      catBar.appendChild(btn);
+    });
+  }
+
+  const showDateNav = state.tab === "day" || state.tab === "week" || state.tab === "schedule";
   document.getElementById("dateNavControls").classList.toggle("hidden", !showDateNav);
   document.getElementById("fabAddBtn").classList.toggle("hidden", state.tab === "settings");
 }
@@ -397,7 +468,7 @@ function renderDayView(main) {
   const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
 
   const progCard = document.createElement("div");
-  progCard.className = "card";
+  progCard.className = "card anim-item";
   progCard.innerHTML = `
     <div class="progress-row">
       <span>${t("done_for_day")}</span>
@@ -411,13 +482,13 @@ function renderDayView(main) {
 
   if (!dayTasks.length) {
     const empty = document.createElement("div");
-    empty.className = "empty-box";
+    empty.className = "empty-box anim-item";
     empty.textContent = t("no_events_day");
     main.appendChild(empty);
     return;
   }
 
-  dayTasks.forEach((task) => renderTaskRow(task, main));
+  dayTasks.forEach((task, idx) => renderTaskRow(task, main, idx));
 }
 
 function renderWeekView(main) {
@@ -427,9 +498,10 @@ function renderWeekView(main) {
 
   const profileTasks = filterByCategory(getProfileTasks());
 
-  days.forEach((iso) => {
+  days.forEach((iso, dIdx) => {
     const card = document.createElement("div");
-    card.className = "card";
+    card.className = "card anim-item";
+    card.style.animationDelay = `${Math.min(dIdx * 35, 210)}ms`;
 
     const header = document.createElement("div");
     header.className = "week-day-header";
@@ -461,7 +533,7 @@ function renderWeekView(main) {
       listWrap.style.display = "flex";
       listWrap.style.flexDirection = "column";
       listWrap.style.gap = "8px";
-      items.forEach((task) => renderTaskRow(task, listWrap));
+      items.forEach((task, idx) => renderTaskRow(task, listWrap, idx));
       card.appendChild(listWrap);
     }
 
@@ -469,83 +541,190 @@ function renderWeekView(main) {
   });
 }
 
-function renderMonthView(main) {
-  const selDate = parseIsoDate(state.selectedDate);
-  document.getElementById("viewTitle").textContent = formatMonthYear(selDate);
-  document.getElementById("viewSubtitle").textContent = t("selected_date", {
-    date: formatLongDate(state.selectedDate)
-  });
+function parseScheduleLine(rawLine, fallbackDayIdx) {
+  const line = rawLine.trim();
+  if (!line) return null;
 
-  const profileTasks = filterByCategory(getProfileTasks());
-  const taskDates = new Set(profileTasks.filter((item) => item.date).map((item) => item.date));
+  let dayIdx = fallbackDayIdx;
+  let rest = line;
 
-  const gridCard = document.createElement("div");
-  gridCard.className = "card";
+  const dayMap = {
+    "пн": 0, "пон": 0, "понедельник": 0, "понеділок": 0, "mon": 0,
+    "вт": 1, "вторник": 1, "вівторок": 1, "tue": 1,
+    "ср": 2, "срд": 2, "среда": 2, "середа": 2, "wed": 2,
+    "чт": 3, "четверг": 3, "четвер": 3, "thu": 3,
+    "пт": 4, "пятница": 4, "п'ятниця": 4, "пятниця": 4, "fri": 4,
+    "сб": 5, "суббота": 5, "субота": 5, "sat": 5,
+    "вс": 6, "нд": 6, "воскресенье": 6, "неділя": 6, "sun": 6
+  };
 
-  const grid = document.createElement("div");
-  grid.className = "calendar-grid";
+  const dayMatch = rest.match(/^([а-яіїєёa-z']+)[.,:\s-]+(.*)$/i);
+  if (dayMatch) {
+    const token = dayMatch[1].toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(dayMap, token)) {
+      dayIdx = dayMap[token];
+      rest = dayMatch[2].trim();
+    }
+  }
 
-  const dict = I18N[state.lang];
-  dict.weekdays_cal.forEach((wd) => {
-    const h = document.createElement("div");
-    h.className = "cal-weekday";
-    h.textContent = wd;
-    grid.appendChild(h);
-  });
+  let time = "";
+  const timeMatch = rest.match(/^(\d{1,2}:\d{2})\s*[-–—]?\s*(.*)$/);
+  if (timeMatch) {
+    const [hh, mm] = timeMatch[1].split(":").map(Number);
+    if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+      time = `${pad2(hh)}:${pad2(mm)}`;
+      rest = timeMatch[2].trim();
+    }
+  }
 
-  const year = selDate.getFullYear();
-  const month = selDate.getMonth();
-  const firstDay = new Date(year, month, 1);
-  const startOffset = (firstDay.getDay() + 6) % 7;
-  const startCellDate = new Date(year, month, 1 - startOffset);
+  let room = "";
+  const roomMatch = rest.match(/\(([^)]+)\)\s*$/);
+  if (roomMatch) {
+    room = roomMatch[1].trim();
+    rest = rest.replace(roomMatch[0], "").trim();
+  }
 
-  for (let i = 0; i < 42; i++) {
-    const cellDate = new Date(startCellDate.getFullYear(), startCellDate.getMonth(), startCellDate.getDate() + i);
-    const iso = toIsoDate(cellDate);
+  const title = rest || rawLine.trim();
+  return { dayIdx, time, title, room };
+}
+
+function renderScheduleView(main) {
+  const activeDayIdx = getMondayIndex(state.selectedDate);
+  const dict = I18N[state.lang] || I18N.ru;
+
+  document.getElementById("viewTitle").textContent = t("schedule_title");
+  document.getElementById("viewSubtitle").textContent = `${dict.weekdays_mon[activeDayIdx]} · ${formatLongDate(state.selectedDate)}`;
+
+  const dayStrip = document.createElement("div");
+  dayStrip.className = "day-strip anim-item";
+  dict.weekdays_mon.forEach((label, idx) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "cal-day";
-    if (cellDate.getMonth() !== month) btn.classList.add("muted");
-    if (iso === state.selectedDate) btn.classList.add("selected");
-
-    const num = document.createElement("span");
-    num.textContent = String(cellDate.getDate());
-    btn.appendChild(num);
-
-    if (taskDates.has(iso)) {
-      const dot = document.createElement("span");
-      dot.className = "cal-dot";
-      btn.appendChild(dot);
-    }
-
+    btn.className = "day-pill" + (idx === activeDayIdx ? " active" : "");
+    btn.textContent = label;
     btn.addEventListener("click", () => {
-      state.selectedDate = iso;
+      const targetIso = getNextDateForWeekday(idx);
+      state.selectedDate = targetIso;
       saveState();
       render();
     });
-
-    grid.appendChild(btn);
-  }
-
-  gridCard.appendChild(grid);
-  main.appendChild(gridCard);
-
-  const heading = document.createElement("div");
-  heading.className = "settings-label";
-  heading.textContent = t("events_for_date", {
-    date: formatLongDate(state.selectedDate).toUpperCase()
+    dayStrip.appendChild(btn);
   });
-  main.appendChild(heading);
+  main.appendChild(dayStrip);
 
-  const dayItems = profileTasks.filter((item) => item.date === state.selectedDate);
+  const importCard = document.createElement("div");
+  importCard.className = "card anim-item";
+  importCard.innerHTML = `
+    <div class="settings-label">${t("paste_schedule_lbl")}</div>
+    <div class="settings-desc" style="margin-bottom:8px;">${t("paste_schedule_desc")}</div>
+  `;
+
+  const textarea = document.createElement("textarea");
+  textarea.rows = 3;
+  textarea.placeholder = t("paste_schedule_placeholder").replace(/\n/g, "
+");
+
+  const importRow = document.createElement("div");
+  importRow.style.display = "flex";
+  importRow.style.justifyContent = "flex-end";
+  importRow.style.marginTop = "8px";
+
+  const importBtn = document.createElement("button");
+  importBtn.type = "button";
+  importBtn.className = "btn-primary";
+  importBtn.textContent = t("btn_import_schedule");
+  importBtn.addEventListener("click", () => {
+    const lines = textarea.value.split("
+");
+    let added = 0;
+    for (const line of lines) {
+      const parsed = parseScheduleLine(line, activeDayIdx);
+      if (!parsed || !parsed.title) continue;
+      state.schedule.push({
+        id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        profileId: state.activeProfileId,
+        dayIdx: parsed.dayIdx,
+        time: parsed.time,
+        title: parsed.title,
+        room: parsed.room
+      });
+      added++;
+    }
+    if (added > 0) {
+      textarea.value = "";
+      saveState();
+      render();
+    }
+  });
+
+  importRow.appendChild(importBtn);
+  importCard.appendChild(textarea);
+  importCard.appendChild(importRow);
+  main.appendChild(importCard);
+
+  const dayItems = getProfileSchedule()
+    .filter((item) => item.dayIdx === activeDayIdx)
+    .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99"));
+
   if (!dayItems.length) {
     const empty = document.createElement("div");
-    empty.className = "empty-box";
-    empty.textContent = t("no_events_day");
+    empty.className = "empty-box anim-item";
+    empty.textContent = t("schedule_empty");
     main.appendChild(empty);
-  } else {
-    dayItems.forEach((task) => renderTaskRow(task, main));
+    return;
   }
+
+  dayItems.forEach((item, idx) => {
+    const row = document.createElement("div");
+    row.className = "schedule-row anim-item";
+    row.style.animationDelay = `${Math.min(idx * 35, 210)}ms`;
+
+    const timeBadge = document.createElement("div");
+    timeBadge.className = "sched-time";
+    timeBadge.textContent = item.time || "—:—";
+
+    const info = document.createElement("div");
+    info.className = "sched-info";
+    info.addEventListener("click", () => openScheduleModal(item));
+
+    const title = document.createElement("div");
+    title.className = "task-title";
+    title.textContent = item.title;
+    info.appendChild(title);
+
+    if (item.room) {
+      const room = document.createElement("div");
+      room.className = "sched-room";
+      room.textContent = item.room;
+      info.appendChild(room);
+    }
+
+    const toTaskBtn = document.createElement("button");
+    toTaskBtn.type = "button";
+    toTaskBtn.className = "link-btn";
+    toTaskBtn.textContent = t("to_tasks_btn");
+    toTaskBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const targetDate = getNextDateForWeekday(item.dayIdx);
+      state.tasks.push({
+        id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        profileId: state.activeProfileId,
+        title: item.room ? `${item.title} (${item.room})` : item.title,
+        date: targetDate,
+        time: item.time || "",
+        category: "study",
+        notes: "",
+        done: false
+      });
+      saveState();
+      showToast(t("added_to_tasks", { date: targetDate }));
+    });
+
+    row.appendChild(timeBadge);
+    row.appendChild(info);
+    row.appendChild(toTaskBtn);
+    main.appendChild(row);
+  });
 }
 
 function renderBacklogView(main) {
@@ -553,7 +732,7 @@ function renderBacklogView(main) {
   document.getElementById("viewSubtitle").textContent = t("backlog_subtitle");
 
   const form = document.createElement("form");
-  form.className = "quick-add-form";
+  form.className = "quick-add-form anim-item";
 
   const input = document.createElement("input");
   input.type = "text";
@@ -595,13 +774,13 @@ function renderBacklogView(main) {
 
   if (!backlogItems.length) {
     const empty = document.createElement("div");
-    empty.className = "empty-box";
+    empty.className = "empty-box anim-item";
     empty.textContent = t("backlog_empty");
     main.appendChild(empty);
     return;
   }
 
-  backlogItems.forEach((task) => renderTaskRow(task, main));
+  backlogItems.forEach((task, idx) => renderTaskRow(task, main, idx));
 }
 
 function renderSettingsView(main) {
@@ -609,7 +788,7 @@ function renderSettingsView(main) {
   document.getElementById("viewSubtitle").textContent = t("settings_subtitle");
 
   const themeCard = document.createElement("div");
-  themeCard.className = "card";
+  themeCard.className = "card anim-item";
   themeCard.innerHTML = `
     <div class="settings-label">${t("lbl_theme")}</div>
     <div class="settings-desc">${t("desc_theme")}</div>
@@ -633,7 +812,7 @@ function renderSettingsView(main) {
   });
 
   const langCard = document.createElement("div");
-  langCard.className = "card settings-row";
+  langCard.className = "card settings-row anim-item";
   langCard.innerHTML = `
     <div>
       <div class="settings-label">${t("lbl_language")}</div>
@@ -656,7 +835,7 @@ function renderSettingsView(main) {
   main.appendChild(langCard);
 
   const resetCard = document.createElement("div");
-  resetCard.className = "card settings-row";
+  resetCard.className = "card settings-row anim-item";
   resetCard.innerHTML = `
     <div>
       <div class="settings-label">${t("lbl_reset_data")}</div>
@@ -683,10 +862,13 @@ function render() {
   renderChrome();
   const main = document.getElementById("mainContent");
   main.innerHTML = "";
+  main.classList.remove("view-enter");
+  void main.offsetWidth;
+  main.classList.add("view-enter");
 
   if (state.tab === "day") renderDayView(main);
   else if (state.tab === "week") renderWeekView(main);
-  else if (state.tab === "month") renderMonthView(main);
+  else if (state.tab === "schedule") renderScheduleView(main);
   else if (state.tab === "backlog") renderBacklogView(main);
   else if (state.tab === "settings") renderSettingsView(main);
 }
@@ -721,7 +903,7 @@ function openTaskModal(task = null, presetDate = null) {
   let defaultDate = "";
   if (task) defaultDate = task.date || "";
   else if (presetDate) defaultDate = presetDate;
-  else if (state.tab === "day" || state.tab === "week" || state.tab === "month") {
+  else if (state.tab === "day" || state.tab === "week" || state.tab === "schedule") {
     defaultDate = state.selectedDate;
   }
 
@@ -732,6 +914,41 @@ function openTaskModal(task = null, presetDate = null) {
 
   modal.classList.remove("hidden");
   document.getElementById("taskTitleInput").focus();
+}
+
+function openScheduleModal(item = null) {
+  const modal = document.getElementById("scheduleModal");
+  const dict = I18N[state.lang] || I18N.ru;
+  document.getElementById("scheduleModalTitle").textContent = item ? t("edit_sched_item") : t("new_sched_item");
+  document.getElementById("lblSchedTitle").textContent = t("lbl_sched_title");
+  document.getElementById("lblSchedDay").textContent = t("lbl_sched_day");
+  document.getElementById("lblSchedTime").textContent = t("lbl_sched_time");
+  document.getElementById("lblSchedRoom").textContent = t("lbl_sched_room");
+  document.getElementById("btnSaveSched").textContent = t("btn_save");
+  document.getElementById("btnCancelSched").textContent = t("btn_cancel");
+
+  const delBtn = document.getElementById("deleteSchedBtn");
+  delBtn.textContent = t("btn_delete");
+  delBtn.classList.toggle("hidden", !item);
+
+  const daySelect = document.getElementById("schedDayInput");
+  daySelect.innerHTML = "";
+  dict.weekdays_mon.forEach((label, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = label;
+    daySelect.appendChild(opt);
+  });
+
+  const activeDayIdx = getMondayIndex(state.selectedDate);
+  document.getElementById("schedIdInput").value = item ? item.id : "";
+  document.getElementById("schedTitleInput").value = item ? item.title : "";
+  daySelect.value = String(item ? item.dayIdx : activeDayIdx);
+  document.getElementById("schedTimeInput").value = item ? (item.time || "") : "";
+  document.getElementById("schedRoomInput").value = item ? (item.room || "") : "";
+
+  modal.classList.remove("hidden");
+  document.getElementById("schedTitleInput").focus();
 }
 
 function closeModal(id) {
@@ -785,6 +1002,49 @@ document.getElementById("deleteTaskBtn").addEventListener("click", () => {
   render();
 });
 
+document.getElementById("scheduleForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = document.getElementById("schedTitleInput").value.trim();
+  if (!title) return;
+
+  const existingId = document.getElementById("schedIdInput").value;
+  const dayIdx = Number(document.getElementById("schedDayInput").value) || 0;
+  const time = document.getElementById("schedTimeInput").value;
+  const room = document.getElementById("schedRoomInput").value.trim();
+
+  if (existingId) {
+    const item = state.schedule.find((x) => x.id === existingId);
+    if (item) {
+      item.title = title;
+      item.dayIdx = dayIdx;
+      item.time = time;
+      item.room = room;
+    }
+  } else {
+    state.schedule.push({
+      id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      profileId: state.activeProfileId,
+      dayIdx,
+      time,
+      title,
+      room
+    });
+  }
+
+  saveState();
+  closeModal("scheduleModal");
+  render();
+});
+
+document.getElementById("deleteSchedBtn").addEventListener("click", () => {
+  const existingId = document.getElementById("schedIdInput").value;
+  if (!existingId) return;
+  state.schedule = state.schedule.filter((x) => x.id !== existingId);
+  saveState();
+  closeModal("scheduleModal");
+  render();
+});
+
 document.getElementById("addProfileBtn").addEventListener("click", () => {
   document.getElementById("profileModalTitle").textContent = t("new_profile");
   document.getElementById("lblProfileName").textContent = t("lbl_profile_name");
@@ -833,7 +1093,10 @@ document.getElementById("todayBtn").addEventListener("click", () => {
   render();
 });
 
-document.getElementById("fabAddBtn").addEventListener("click", () => openTaskModal());
+document.getElementById("fabAddBtn").addEventListener("click", () => {
+  if (state.tab === "schedule") openScheduleModal();
+  else openTaskModal();
+});
 
 document.querySelectorAll(".nav-item").forEach((btn) => {
   btn.addEventListener("click", () => {

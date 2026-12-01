@@ -73,6 +73,11 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+
+.icon-btn:active, .chip-btn:active {
+  transform: scale(0.94);
 }
 
 .icon-btn {
@@ -129,6 +134,11 @@ html, body {
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.cat-chip:active {
+  transform: scale(0.95);
 }
 
 .cat-chip.active {
@@ -142,6 +152,49 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* Минимальные плавные анимации */
+@keyframes viewFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardStaggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes navIconGlide {
+  0% {
+    transform: translateY(4px) scale(0.86);
+  }
+  65% {
+    transform: translateY(-4px) scale(1.12);
+  }
+  100% {
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+
+.view-enter {
+  animation: viewFadeUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-item {
+  animation: cardStaggerIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .card {
@@ -169,7 +222,7 @@ html, body {
 .progress-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--grad-from), var(--grad-to));
-  transition: width 0.2s ease;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .empty-box {
@@ -190,6 +243,11 @@ html, body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 12px 14px;
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+
+.task-item:active {
+  transform: scale(0.99);
 }
 
 .task-item.done .task-title {
@@ -226,6 +284,74 @@ html, body {
   color: var(--muted);
 }
 
+/* Расписание */
+.day-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.day-pill {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.day-pill:active {
+  transform: scale(0.94);
+}
+
+.day-pill.active {
+  background: linear-gradient(90deg, var(--grad-from), var(--grad-to));
+  color: var(--grad-text);
+  border-color: transparent;
+}
+
+.schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  transition: transform 0.14s ease;
+}
+
+.schedule-row:active {
+  transform: scale(0.99);
+}
+
+.sched-time {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sched-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.sched-room {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
 .quick-add-form {
   display: flex;
   gap: 8px;
@@ -241,6 +367,7 @@ html, body {
   font-size: 14px;
   font-family: inherit;
   outline: none;
+  resize: vertical;
 }
 
 .input:focus, select:focus, textarea:focus {
@@ -257,6 +384,11 @@ html, body {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: transform 0.14s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
 }
 
 .btn-secondary {
@@ -292,57 +424,18 @@ html, body {
   background: none;
   border: none;
   color: var(--accent);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0;
-}
-
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-}
-
-.cal-weekday {
-  text-align: center;
   font-size: 12px;
-  color: var(--muted);
-  padding: 4px 0;
-}
-
-.cal-day {
-  aspect-ratio: 1;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  font-weight: 700;
   cursor: pointer;
-  position: relative;
+  padding: 4px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: transform 0.14s ease, background 0.15s ease;
 }
 
-.cal-day.muted {
-  color: var(--muted);
-  opacity: 0.45;
-}
-
-.cal-day.selected {
-  border-color: var(--accent);
+.link-btn:active {
+  transform: scale(0.94);
   background: var(--accent-soft);
-}
-
-.cal-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: linear-gradient(90deg, var(--grad-from), var(--grad-to));
-  margin-top: 2px;
 }
 
 .settings-row {
@@ -377,11 +470,11 @@ html, body {
   border: 2px solid rgba(255, 255, 255, 0.14);
   cursor: pointer;
   padding: 0;
-  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .grad-pill-swatch:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
 .grad-pill-swatch.active {
@@ -404,6 +497,11 @@ html, body {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
   cursor: pointer;
   z-index: 20;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fab-btn:active {
+  transform: scale(0.9);
 }
 
 .bottom-nav {
@@ -432,14 +530,47 @@ html, body {
   cursor: pointer;
   font-size: 11px;
   font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.nav-icon {
+  font-size: 18px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-item.active {
   color: var(--grad-to);
 }
 
-.nav-icon {
-  font-size: 18px;
+.nav-item.active .nav-icon {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.nav-icon-pop {
+  animation: navIconGlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mini-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translate(-50%, 10px);
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  z-index: 60;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.2s ease;
+}
+
+.mini-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .modal {
@@ -471,6 +602,7 @@ html, body {
   border: 1px solid var(--border);
   padding: 18px 16px 24px;
   z-index: 2;
+  animation: viewFadeUp 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .modal-header {
@@ -521,4 +653,13 @@ html, body {
 
 .hidden {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-enter, .anim-item, .nav-icon-pop, .modal-card {
+    animation: none !important;
+  }
+  .nav-icon, .progress-fill, .cat-chip, .day-pill, .fab-btn {
+    transition: none !important;
+  }
 }
