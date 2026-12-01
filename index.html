@@ -1,209 +1,198 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090b0f" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b14" />
   <title>Planner</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div id="app">
-    <header class="topbar">
-      <div class="topbar-left">
-        <select id="profileSelect" class="select-pill" aria-label="Profile"></select>
-        <button id="addProfileBtn" class="icon-btn" type="button" aria-label="Add profile">+</button>
-      </div>
-      <div class="topbar-right">
-        <button id="langToggleBtn" class="chip-btn" type="button">UA</button>
-      </div>
-    </header>
+  <header class="topbar">
+    <div class="topbar-left">
+      <select id="profileSelect" class="profile-select"></select>
+      <button id="addProfileBtn" type="button" class="icon-btn" title="Новый профиль">+</button>
+    </div>
+    <button id="langToggleBtn" type="button" class="btn-secondary lang-btn">UA</button>
+  </header>
 
-    <section class="view-header">
-      <div>
-        <h1 id="viewTitle" class="view-title"></h1>
-        <p id="viewSubtitle" class="view-subtitle"></p>
-      </div>
-      <div class="nav-controls" id="dateNavControls">
-        <button id="prevBtn" class="icon-btn" type="button" aria-label="Previous">&lt;</button>
-        <button id="todayBtn" class="chip-btn" type="button"></button>
-        <button id="nextBtn" class="icon-btn" type="button" aria-label="Next">&gt;</button>
-      </div>
-    </section>
+  <section class="view-header">
+    <div class="view-title-wrap">
+      <h1 id="viewTitle" class="view-title">Сегодня</h1>
+      <div id="viewSubtitle" class="view-subtitle"></div>
+    </div>
+    <div id="dateNavControls" class="date-nav">
+      <button id="prevBtn" type="button" class="btn-secondary">&lt;</button>
+      <button id="todayBtn" type="button" class="btn-secondary">Сегодня</button>
+      <button id="nextBtn" type="button" class="btn-secondary">&gt;</button>
+    </div>
+  </section>
 
-    <div id="categoryBar" class="category-bar" role="tablist"></div>
+  <div id="categoryBar" class="category-bar"></div>
 
-    <main id="mainContent" class="main-content"></main>
+  <main id="mainContent" class="main-content view-enter"></main>
 
-    <button id="fabAddBtn" class="fab-btn" type="button" aria-label="Add">+</button>
+  <button id="fabAddBtn" type="button" class="fab-btn" aria-label="Добавить">+</button>
 
-    <nav class="bottom-nav" aria-label="Navigation">
-      <button class="nav-item" data-tab="day" type="button">
-        <span class="nav-icon">📅</span>
-        <span class="nav-label" data-i18n="nav_day"></span>
-      </button>
-      <button class="nav-item" data-tab="week" type="button">
-        <span class="nav-icon">🗓️</span>
-        <span class="nav-label" data-i18n="nav_week"></span>
-      </button>
-      <button class="nav-item" data-tab="schedule" type="button">
-        <span class="nav-icon">🕒</span>
-        <span class="nav-label" data-i18n="nav_schedule"></span>
-      </button>
-      <button class="nav-item" data-tab="backlog" type="button">
-        <span class="nav-icon">📥</span>
-        <span class="nav-label" data-i18n="nav_backlog"></span>
-      </button>
-      <button class="nav-item" data-tab="settings" type="button">
-        <span class="nav-icon">⚙️</span>
-        <span class="nav-label" data-i18n="nav_settings"></span>
-      </button>
-    </nav>
-  </div>
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" data-tab="day">
+      <span class="nav-icon">📅</span>
+      <span data-i18n="nav_day">День</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="week">
+      <span class="nav-icon">🗓️</span>
+      <span data-i18n="nav_week">Неделя</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="schedule">
+      <span class="nav-icon">🕒</span>
+      <span data-i18n="nav_schedule">Расписание</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="shopping">
+      <span class="nav-icon">🛒</span>
+      <span data-i18n="nav_shopping">Покупки</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="settings">
+      <span class="nav-icon">⚙️</span>
+      <span data-i18n="nav_settings">Настройки</span>
+    </button>
+  </nav>
 
-  <!-- Task Modal -->
-  <div id="taskModal" class="modal hidden" role="dialog" aria-modal="true">
+  <!-- Модалка задачи -->
+  <div id="taskModal" class="modal hidden">
     <div class="modal-backdrop" data-close="taskModal"></div>
     <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="taskModalTitle"></h2>
-        <button class="icon-btn" type="button" data-close="taskModal">✕</button>
+      <div class="modal-head">
+        <h2 id="taskModalTitle">Новая задача</h2>
+        <button type="button" class="icon-btn" data-close="taskModal">✕</button>
       </div>
       <form id="taskForm" class="modal-form">
         <input type="hidden" id="taskIdInput" />
-        <label class="field">
-          <span id="lblTaskTitle"></span>
-          <input type="text" id="taskTitleInput" required />
+        <label class="field-lbl">
+          <span id="lblTaskTitle">Название</span>
+          <input type="text" id="taskTitleInput" class="input" required />
         </label>
-        <div class="grid-2">
-          <label class="field">
-            <span id="lblTaskDate"></span>
-            <input type="date" id="taskDateInput" />
+        <div class="field-row">
+          <label class="field-lbl">
+            <span id="lblTaskDate">Дата</span>
+            <input type="date" id="taskDateInput" class="input" />
           </label>
-          <label class="field">
-            <span id="lblTaskTime"></span>
-            <input type="time" id="taskTimeInput" />
+          <label class="field-lbl">
+            <span id="lblTaskTime">Время</span>
+            <input type="time" id="taskTimeInput" class="input" />
           </label>
         </div>
-        <label class="field">
-          <span id="lblTaskCategory"></span>
-          <select id="taskCategoryInput"></select>
+        <label class="field-lbl">
+          <span id="lblTaskCategory">Категория</span>
+          <select id="taskCategoryInput" class="input"></select>
         </label>
-        <label class="field">
-          <span id="lblTaskNotes"></span>
-          <textarea id="taskNotesInput" rows="3"></textarea>
+        <label class="field-lbl">
+          <span id="lblTaskNotes">Заметки</span>
+          <textarea id="taskNotesInput" rows="3" class="input"></textarea>
         </label>
         <div class="modal-actions">
-          <button type="button" id="deleteTaskBtn" class="btn-danger hidden"></button>
+          <button type="button" id="deleteTaskBtn" class="btn-danger hidden">Удалить</button>
           <div class="modal-actions-right">
-            <button type="button" class="btn-secondary" data-close="taskModal" id="btnCancelTask"></button>
-            <button type="submit" class="btn-primary" id="btnSaveTask"></button>
+            <button type="button" id="btnCancelTask" class="btn-secondary" data-close="taskModal">Отмена</button>
+            <button type="submit" id="btnSaveTask" class="btn-primary">Сохранить</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Schedule Item Modal -->
-  <div id="scheduleModal" class="modal hidden" role="dialog" aria-modal="true">
+  <!-- Модалка расписания -->
+  <div id="scheduleModal" class="modal hidden">
     <div class="modal-backdrop" data-close="scheduleModal"></div>
     <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="scheduleModalTitle"></h2>
-        <button class="icon-btn" type="button" data-close="scheduleModal">✕</button>
+      <div class="modal-head">
+        <h2 id="scheduleModalTitle">Новый пункт расписания</h2>
+        <button type="button" class="icon-btn" data-close="scheduleModal">✕</button>
       </div>
       <form id="scheduleForm" class="modal-form">
         <input type="hidden" id="schedIdInput" />
-        <label class="field">
-          <span id="lblSchedTitle"></span>
-          <input type="text" id="schedTitleInput" required />
+        <label class="field-lbl">
+          <span id="lblSchedTitle">Название / предмет / событие</span>
+          <input type="text" id="schedTitleInput" class="input" required />
         </label>
-        <div class="grid-2">
-          <label class="field">
-            <span id="lblSchedDay"></span>
-            <select id="schedDayInput"></select>
+        <div class="field-row">
+          <label class="field-lbl">
+            <span id="lblSchedDay">День недели</span>
+            <select id="schedDayInput" class="input"></select>
           </label>
-          <label class="field">
-            <span id="lblSchedTime"></span>
-            <input type="time" id="schedTimeInput" />
+          <label class="field-lbl">
+            <span id="lblSchedTime">Время</span>
+            <input type="time" id="schedTimeInput" class="input" />
           </label>
         </div>
-        <label class="field">
-          <span id="lblSchedRoom"></span>
-          <input type="text" id="schedRoomInput" />
+        <label class="field-lbl">
+          <span id="lblSchedRoom">Кабинет / место / заметка</span>
+          <input type="text" id="schedRoomInput" class="input" />
         </label>
         <div class="modal-actions">
-          <button type="button" id="deleteSchedBtn" class="btn-danger hidden"></button>
+          <button type="button" id="deleteSchedBtn" class="btn-danger hidden">Удалить</button>
           <div class="modal-actions-right">
-            <button type="button" class="btn-secondary" data-close="scheduleModal" id="btnCancelSched"></button>
-            <button type="submit" class="btn-primary" id="btnSaveSched"></button>
+            <button type="button" id="btnCancelSched" class="btn-secondary" data-close="scheduleModal">Отмена</button>
+            <button type="submit" id="btnSaveSched" class="btn-primary">Сохранить</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Photo OCR Schedule Modal -->
-  <div id="photoScheduleModal" class="modal hidden" role="dialog" aria-modal="true">
+  <!-- Модалка фото/скриншота расписания -->
+  <div id="photoScheduleModal" class="modal hidden">
     <div class="modal-backdrop" data-close="photoScheduleModal"></div>
     <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="photoModalTitle"></h2>
-        <button class="icon-btn" type="button" data-close="photoScheduleModal">✕</button>
+      <div class="modal-head">
+        <h2 id="photoModalTitle">Расписание с фото или скриншота</h2>
+        <button type="button" class="icon-btn" data-close="photoScheduleModal">✕</button>
       </div>
       <div class="modal-form">
-        <div class="photo-preview-box">
-          <img id="photoPreviewImg" alt="" class="photo-preview-img hidden" />
-          <div id="photoStatusText" class="photo-status"></div>
-        </div>
-        <label class="field">
-          <span id="lblPhotoOcrText"></span>
-          <textarea id="photoOcrTextarea" rows="5"></textarea>
+        <img id="photoPreviewImg" class="photo-preview hidden" alt="Preview" />
+        <div id="photoStatusText" class="settings-desc"></div>
+        <label class="field-lbl">
+          <span id="lblPhotoOcrText">Распознанные строки</span>
+          <textarea id="photoOcrTextarea" rows="5" class="input"></textarea>
         </label>
         <div class="modal-actions">
           <label class="btn-secondary photo-pick-label">
-            <input type="file" id="photoModalFileInput" accept="image/*" capture="environment" class="hidden" />
-            <span id="lblChooseAnotherPhoto"></span>
+            <input type="file" id="photoModalFileInput" accept="image/*" class="hidden" />
+            <span id="lblChooseAnotherPhoto">Выбрать другой файл</span>
           </label>
           <div class="modal-actions-right">
-            <button type="button" class="btn-secondary" data-close="photoScheduleModal" id="btnCancelPhotoSched"></button>
-            <button type="button" class="btn-primary" id="btnApplyPhotoSched"></button>
+            <button type="button" id="btnCancelPhotoSched" class="btn-secondary" data-close="photoScheduleModal">Отмена</button>
+            <button type="button" id="btnApplyPhotoSched" class="btn-primary">Закинуть в день</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Profile Modal -->
-  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true">
+  <!-- Модалка профиля -->
+  <div id="profileModal" class="modal hidden">
     <div class="modal-backdrop" data-close="profileModal"></div>
     <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="profileModalTitle"></h2>
-        <button class="icon-btn" type="button" data-close="profileModal">✕</button>
+      <div class="modal-head">
+        <h2 id="profileModalTitle">Новый профиль</h2>
+        <button type="button" class="icon-btn" data-close="profileModal">✕</button>
       </div>
       <form id="profileForm" class="modal-form">
-        <label class="field">
-          <span id="lblProfileName"></span>
-          <input type="text" id="profileNameInput" required maxlength="32" />
+        <label class="field-lbl">
+          <span id="lblProfileName">Название профиля</span>
+          <input type="text" id="profileNameInput" class="input" required />
         </label>
         <div class="modal-actions">
           <div></div>
           <div class="modal-actions-right">
-            <button type="button" class="btn-secondary" data-close="profileModal" id="btnCancelProfile"></button>
-            <button type="submit" class="btn-primary" id="btnSaveProfile"></button>
+            <button type="button" id="btnCancelProfile" class="btn-secondary" data-close="profileModal">Отмена</button>
+            <button type="submit" id="btnSaveProfile" class="btn-primary">Сохранить</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
