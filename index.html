@@ -1,406 +1,138 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="auto" data-font-size="medium">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#6366f1" />
-  <meta name="description" content="Гибкий универсальный планер-конструктор PWA" />
+  <meta name="theme-color" content="#0b0d12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Планер" />
-  <title>Планер — Конструктор</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
-  <link rel="apple-touch-icon" href="icons/icon.svg" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+  <title>Planner</title>
 </head>
 <body>
-  <div id="app" class="app-shell">
-    <aside class="sidebar" aria-label="Main navigation">
-      <div class="brand">
-        <span class="brand-logo" aria-hidden="true">✦</span>
-        <span class="brand-title" data-i18n="appName">Планер</span>
+  <div id="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <select id="profileSelect" class="select-pill" aria-label="Profile"></select>
+        <button id="addProfileBtn" class="icon-btn" type="button" aria-label="Add profile">+</button>
       </div>
-
-      <div class="profile-switcher-wrap">
-        <label for="profileSelect" class="sr-only" data-i18n="profile">Профиль</label>
-        <select id="profileSelect" class="select-control profile-select"></select>
-        <button type="button" id="btnManageProfiles" class="btn-icon" data-i18n-title="manageProfiles" title="Профили">⚙</button>
+      <div class="topbar-right">
+        <button id="langToggleBtn" class="chip-btn" type="button">UA</button>
       </div>
+    </header>
 
-      <nav class="nav-list" role="tablist">
-        <button type="button" class="nav-item active" data-view="day" role="tab" aria-selected="true">
-          <span class="nav-icon">📅</span>
-          <span class="nav-label" data-i18n="navToday">Сегодня</span>
-        </button>
-        <button type="button" class="nav-item" data-view="week" role="tab" aria-selected="false">
-          <span class="nav-icon">🗓</span>
-          <span class="nav-label" data-i18n="navWeek">Неделя</span>
-        </button>
-        <button type="button" class="nav-item" data-view="month" role="tab" aria-selected="false">
-          <span class="nav-icon">📆</span>
-          <span class="nav-label" data-i18n="navMonth">Месяц</span>
-        </button>
-        <button type="button" class="nav-item" data-view="inbox" role="tab" aria-selected="false">
-          <span class="nav-icon">📥</span>
-          <span class="nav-label" data-i18n="navTasks">Задачи</span>
-        </button>
-        <button type="button" class="nav-item" data-view="settings" role="tab" aria-selected="false">
-          <span class="nav-icon">🛠</span>
-          <span class="nav-label" data-i18n="navSettings">Настройки</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <button type="button" id="btnQuickAddDesktop" class="btn-primary btn-full" data-i18n="newEventBtn">+ Новое событие</button>
+    <section class="view-header">
+      <div>
+        <h1 id="viewTitle" class="view-title"></h1>
+        <p id="viewSubtitle" class="view-subtitle"></p>
       </div>
-    </aside>
+      <div class="nav-controls" id="dateNavControls">
+        <button id="prevBtn" class="icon-btn" type="button" aria-label="Previous">&lt;</button>
+        <button id="todayBtn" class="chip-btn" type="button"></button>
+        <button id="nextBtn" class="icon-btn" type="button" aria-label="Next">&gt;</button>
+      </div>
+    </section>
 
-    <div class="main-column">
-      <header class="topbar">
-        <div class="topbar-left">
-          <div class="mobile-profile-row">
-            <select id="profileSelectMobile" class="select-control select-compact"></select>
-            <button type="button" id="btnManageProfilesMobile" class="btn-icon btn-sm">＋</button>
-          </div>
-          <h1 id="viewTitle" class="view-title">Сегодня</h1>
-          <p id="viewSubtitle" class="view-subtitle"></p>
-        </div>
+    <div id="categoryBar" class="category-bar" role="tablist"></div>
 
-        <div class="topbar-actions" id="dateNavControls">
-          <button type="button" id="btnPrevPeriod" class="btn-icon">‹</button>
-          <button type="button" id="btnToday" class="btn-secondary btn-sm" data-i18n="btnToday">Сегодня</button>
-          <button type="button" id="btnNextPeriod" class="btn-icon">›</button>
-        </div>
-      </header>
+    <main id="mainContent" class="main-content"></main>
 
-      <div id="categoryFilterBar" class="category-bar" role="region"></div>
+    <button id="fabAddBtn" class="fab-btn" type="button" aria-label="Add">+</button>
 
-      <main id="viewContainer" class="view-container">
-        <section id="view-day" class="view-panel active">
-          <div class="day-progress-card">
-            <div class="day-progress-header">
-              <span data-i18n="completedToday">Выполнено за день</span>
-              <span id="dayProgressText">0 / 0</span>
-            </div>
-            <div class="progress-track">
-              <div id="dayProgressBar" class="progress-fill" style="width: 0%;"></div>
-            </div>
-          </div>
-
-          <div id="allDayContainer" class="all-day-section hidden">
-            <h2 class="section-label" data-i18n="allDayLabel">Весь день</h2>
-            <div id="allDayList" class="event-stack"></div>
-          </div>
-
-          <div id="dayTimeline" class="day-timeline"></div>
-        </section>
-
-        <section id="view-week" class="view-panel" hidden>
-          <div id="weekGrid" class="week-grid"></div>
-        </section>
-
-        <section id="view-month" class="view-panel" hidden>
-          <div class="month-weekdays" id="monthWeekdaysRow">
-            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
-          </div>
-          <div id="monthGrid" class="month-grid"></div>
-          <div id="monthSelectedDayPanel" class="month-day-details">
-            <h2 id="monthSelectedDateLabel" class="section-label">События дня</h2>
-            <div id="monthDayEvents" class="event-stack"></div>
-          </div>
-        </section>
-
-        <section id="view-inbox" class="view-panel" hidden>
-          <form id="quickInboxForm" class="quick-inbox-form">
-            <input type="text" id="quickInboxInput" class="input-control" data-i18n-placeholder="quickTaskPlaceholder" placeholder="Быстрая задача без даты и времени..." required />
-            <button type="submit" class="btn-primary" data-i18n="btnAdd">Добавить</button>
-          </form>
-          <div id="inboxList" class="event-stack"></div>
-        </section>
-
-        <section id="view-settings" class="view-panel" hidden>
-          <div class="settings-grid">
-            <div class="card">
-              <h2 class="card-title" data-i18n="langAndNotifTitle">Язык и уведомления</h2>
-              <div class="form-group">
-                <label class="form-label" for="settingLang" data-i18n="langLabel">Язык интерфейса / Мова</label>
-                <select id="settingLang" class="select-control">
-                  <option value="ru">Русский</option>
-                  <option value="uk">Українська</option>
-                </select>
-              </div>
-
-              <div class="form-group checkbox-inline">
-                <input type="checkbox" id="settingNotifEnabled" />
-                <label for="settingNotifEnabled" data-i18n="enableNotifLabel">Ежедневная сводка планов и напоминания</label>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="settingNotifTime" data-i18n="digestTimeLabel">Время утренней сводки</label>
-                  <input type="time" id="settingNotifTime" class="input-control" value="08:00" />
-                </div>
-                <div class="form-group" style="display:flex;align-items:flex-end;">
-                  <button type="button" id="btnTestNotif" class="btn-secondary btn-full" data-i18n="testNotifBtn">Проверить сводку</button>
-                </div>
-              </div>
-              <p class="card-desc" id="notifStatusHint" style="margin-bottom:0;"></p>
-            </div>
-
-            <div class="card">
-              <h2 class="card-title" data-i18n="appearanceTitle">Внешний вид и градиент-темы</h2>
-              <div class="form-group">
-                <label class="form-label" for="settingTheme" data-i18n="baseThemeLabel">Фоновая тема</label>
-                <select id="settingTheme" class="select-control">
-                  <option value="auto" data-i18n="themeAuto">Авто (системная)</option>
-                  <option value="light" data-i18n="themeLight">Светлая</option>
-                  <option value="dark" data-i18n="themeDark">Тёмная</option>
-                  <option value="amoled" data-i18n="themeAmoled">AMOLED (чисто чёрный)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="settingFontSize" data-i18n="fontSizeLabel">Размер шрифта</label>
-                <select id="settingFontSize" class="select-control">
-                  <option value="small" data-i18n="fontSmall">Мелкий</option>
-                  <option value="medium" data-i18n="fontMedium">Средний</option>
-                  <option value="large" data-i18n="fontLarge">Крупный</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" data-i18n="gradientThemeLabel">Цветовая градиент-тема</label>
-                <div id="accentPalette" class="gradient-swatch-grid"></div>
-              </div>
-            </div>
-
-            <div class="card">
-              <h2 class="card-title" data-i18n="gridSettingsTitle">Сетка времени дня</h2>
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="settingStartHour" data-i18n="startHourLabel">Начало дня (час)</label>
-                  <input type="number" id="settingStartHour" class="input-control" min="0" max="22" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="settingEndHour" data-i18n="endHourLabel">Конец дня (час)</label>
-                  <input type="number" id="settingEndHour" class="input-control" min="1" max="24" />
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="settingStepMin" data-i18n="stepMinLabel">Шаг сетки (минут)</label>
-                <select id="settingStepMin" class="select-control">
-                  <option value="30" data-i18n="step30">30 минут</option>
-                  <option value="60" data-i18n="step60">60 минут (1 час)</option>
-                </select>
-              </div>
-              <button type="button" id="btnSaveGridSettings" class="btn-secondary" data-i18n="saveGridBtn">Сохранить сетку</button>
-            </div>
-
-            <div class="card">
-              <div class="card-header-flex">
-                <h2 class="card-title" data-i18n="categoriesTitle">Категории</h2>
-                <button type="button" id="btnOpenCategoryModal" class="btn-primary btn-sm" data-i18n="addCategoryBtn">+ Категория</button>
-              </div>
-              <div id="settingsCategoriesList" class="category-manage-list"></div>
-            </div>
-
-            <div class="card">
-              <h2 class="card-title" data-i18n="backupTitle">Данные, копии и обмен</h2>
-              <p class="card-desc" data-i18n="backupDesc">Сохраняйте копию в JSON, переносите расписание на другое устройство или делитесь готовым набором дел/уроков.</p>
-              <div class="btn-row">
-                <button type="button" id="btnExportJson" class="btn-secondary" data-i18n="exportBtn">Экспорт в JSON</button>
-                <label class="btn-secondary file-label">
-                  <span data-i18n="importBtn">Импорт из JSON</span>
-                  <input type="file" id="inputImportJson" accept=".json,application/json" hidden />
-                </label>
-              </div>
-              <hr class="divider" />
-              <button type="button" id="btnResetAllData" class="btn-danger btn-sm" data-i18n="resetBtn">Сбросить все данные</button>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <button type="button" id="btnFabAdd" class="fab-add">＋</button>
-
-    <nav class="bottom-nav">
-      <button type="button" class="bottom-nav-item active" data-view="day">
-        <span>📅</span>
-        <small data-i18n="navDayShort">День</small>
+    <nav class="bottom-nav" aria-label="Navigation">
+      <button class="nav-item" data-tab="day" type="button">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label" data-i18n="nav_day"></span>
       </button>
-      <button type="button" class="bottom-nav-item" data-view="week">
-        <span>🗓</span>
-        <small data-i18n="navWeek">Неделя</small>
+      <button class="nav-item" data-tab="week" type="button">
+        <span class="nav-icon">🗓️</span>
+        <span class="nav-label" data-i18n="nav_week"></span>
       </button>
-      <button type="button" class="bottom-nav-item" data-view="month">
-        <span>📆</span>
-        <small data-i18n="navMonth">Месяц</small>
+      <button class="nav-item" data-tab="month" type="button">
+        <span class="nav-icon">📆</span>
+        <span class="nav-label" data-i18n="nav_month"></span>
       </button>
-      <button type="button" class="bottom-nav-item" data-view="inbox">
-        <span>📥</span>
-        <small data-i18n="navTasks">Задачи</small>
+      <button class="nav-item" data-tab="backlog" type="button">
+        <span class="nav-icon">📥</span>
+        <span class="nav-label" data-i18n="nav_backlog"></span>
       </button>
-      <button type="button" class="bottom-nav-item" data-view="settings">
-        <span>🛠</span>
-        <small data-i18n="navSettings">Настройки</small>
+      <button class="nav-item" data-tab="settings" type="button">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label" data-i18n="nav_settings"></span>
       </button>
     </nav>
   </div>
 
-  <dialog id="eventModal" class="modal">
-    <form id="eventForm" class="modal-card" method="dialog">
+  <!-- Task Modal -->
+  <div id="taskModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="taskModal"></div>
+    <div class="modal-card">
       <div class="modal-header">
-        <h2 id="eventModalTitle" class="modal-title">Новое событие</h2>
-        <button type="button" class="btn-icon" id="btnCloseEventModal">✕</button>
+        <h2 id="taskModalTitle"></h2>
+        <button class="icon-btn" type="button" data-close="taskModal">✕</button>
       </div>
-
-      <div class="modal-body">
-        <input type="hidden" id="eventId" />
-        <input type="hidden" id="eventOccurrenceDate" />
-
-        <div class="form-group">
-          <label class="form-label" for="eventTitle" data-i18n="eventTitleLabel">Название *</label>
-          <input type="text" id="eventTitle" class="input-control" required />
+      <form id="taskForm" class="modal-form">
+        <input type="hidden" id="taskIdInput" />
+        <label class="field">
+          <span id="lblTaskTitle"></span>
+          <input type="text" id="taskTitleInput" required />
+        </label>
+        <div class="grid-2">
+          <label class="field">
+            <span id="lblTaskDate"></span>
+            <input type="date" id="taskDateInput" />
+          </label>
+          <label class="field">
+            <span id="lblTaskTime"></span>
+            <input type="time" id="taskTimeInput" />
+          </label>
         </div>
-
-        <div class="form-row-2">
-          <div class="form-group">
-            <label class="form-label" for="eventProfile" data-i18n="profile">Профиль</label>
-            <select id="eventProfile" class="select-control"></select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="eventCategory" data-i18n="categoryLabel">Категория</label>
-            <select id="eventCategory" class="select-control"></select>
-          </div>
-        </div>
-
-        <div class="form-group checkbox-inline">
-          <input type="checkbox" id="eventAllDay" />
-          <label for="eventAllDay" data-i18n="allDayCheckLabel">Весь день / без точного времени</label>
-        </div>
-
-        <div id="eventTimeFields" class="form-row-2">
-          <div class="form-group">
-            <label class="form-label" for="eventStartTime" data-i18n="startTimeLabel">Начало</label>
-            <input type="time" id="eventStartTime" class="input-control" value="09:00" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="eventEndTime" data-i18n="endTimeLabel">Окончание</label>
-            <input type="time" id="eventEndTime" class="input-control" value="10:00" />
+        <label class="field">
+          <span id="lblTaskCategory"></span>
+          <select id="taskCategoryInput"></select>
+        </label>
+        <label class="field">
+          <span id="lblTaskNotes"></span>
+          <textarea id="taskNotesInput" rows="3"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="deleteTaskBtn" class="btn-danger hidden"></button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn-secondary" data-close="taskModal" id="btnCancelTask"></button>
+            <button type="submit" class="btn-primary" id="btnSaveTask"></button>
           </div>
         </div>
-
-        <div class="form-group">
-          <label class="form-label" for="eventRepeatType" data-i18n="repeatLabel">Повтор</label>
-          <select id="eventRepeatType" class="select-control">
-            <option value="none" data-i18n="repNone">Разовое (по дате)</option>
-            <option value="weekly" data-i18n="repWeekly">Еженедельно (по дням недели)</option>
-            <option value="interval" data-i18n="repInterval">Цикличное (каждые N дней)</option>
-            <option value="monthly" data-i18n="repMonthly">Раз в месяц</option>
-            <option value="unscheduled" data-i18n="repUnscheduled">Без даты (в список задач)</option>
-          </select>
-        </div>
-
-        <div id="repeatDateField" class="form-group">
-          <label class="form-label" for="eventDate" data-i18n="dateStartLabel">Дата начала / проведения</label>
-          <input type="date" id="eventDate" class="input-control" />
-        </div>
-
-        <div id="repeatWeekdaysField" class="form-group hidden">
-          <label class="form-label" data-i18n="weekdaysLabel">Дни недели</label>
-          <div class="weekdays-selector" id="weekdaysSelector">
-            <button type="button" class="day-chip" data-day="1">Пн</button>
-            <button type="button" class="day-chip" data-day="2">Вт</button>
-            <button type="button" class="day-chip" data-day="3">Ср</button>
-            <button type="button" class="day-chip" data-day="4">Чт</button>
-            <button type="button" class="day-chip" data-day="5">Пт</button>
-            <button type="button" class="day-chip" data-day="6">Сб</button>
-            <button type="button" class="day-chip" data-day="0">Вс</button>
-          </div>
-        </div>
-
-        <div id="repeatIntervalField" class="form-group hidden">
-          <label class="form-label" for="eventIntervalDays" data-i18n="intervalDaysLabel">Повторять каждые (дней)</label>
-          <input type="number" id="eventIntervalDays" class="input-control" min="1" max="365" value="2" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="eventLocation" data-i18n="locationLabel">Место / кабинет / адрес</label>
-          <input type="text" id="eventLocation" class="input-control" />
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="eventNotes" data-i18n="notesLabel">Заметки</label>
-          <textarea id="eventNotes" class="textarea-control" rows="2"></textarea>
-        </div>
-
-        <div class="form-group">
-          <div class="checklist-header">
-            <label class="form-label" data-i18n="checklistLabel">Чек-лист подзадач</label>
-            <button type="button" id="btnAddChecklistItem" class="btn-link" data-i18n="addChecklistBtn">+ Пункт</button>
-          </div>
-          <div id="eventChecklistContainer" class="checklist-editor"></div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <div id="recurringEditActions" class="recurring-actions hidden">
-          <button type="button" id="btnCancelSingleOccurrence" class="btn-secondary btn-sm" data-i18n="cancelOneDayBtn">Отменить только этот день</button>
-        </div>
-        <div class="modal-footer-right">
-          <button type="button" id="btnDeleteEvent" class="btn-danger hidden" data-i18n="btnDelete">Удалить</button>
-          <button type="submit" class="btn-primary" data-i18n="btnSave">Сохранить</button>
-        </div>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="categoryModal" class="modal">
-    <form id="categoryForm" class="modal-card modal-card-sm" method="dialog">
-      <div class="modal-header">
-        <h2 class="modal-title" data-i18n="newCategoryTitle">Новая категория</h2>
-        <button type="button" class="btn-icon" id="btnCloseCategoryModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label class="form-label" for="catName" data-i18n="eventTitleLabel">Название *</label>
-          <input type="text" id="catName" class="input-control" required />
-        </div>
-        <div class="form-row-2">
-          <div class="form-group">
-            <label class="form-label" for="catIcon" data-i18n="iconLabel">Иконка / эмодзи</label>
-            <input type="text" id="catIcon" class="input-control" value="📌" maxlength="4" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="catColor" data-i18n="colorLabel">Цвет</label>
-            <input type="color" id="catColor" class="color-input" value="#6366f1" />
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="submit" class="btn-primary" data-i18n="btnCreate">Создать</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="profilesModal" class="modal">
-    <div class="modal-card modal-card-sm">
-      <div class="modal-header">
-        <h2 class="modal-title" data-i18n="profilesModalTitle">Профили / Пространства</h2>
-        <button type="button" class="btn-icon" id="btnCloseProfilesModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div id="profilesList" class="profiles-list"></div>
-        <form id="addProfileForm" class="inline-form">
-          <input type="text" id="newProfileName" class="input-control" data-i18n-placeholder="newProfilePlaceholder" placeholder="Новый профиль..." required />
-          <button type="submit" class="btn-primary" data-i18n="btnAdd">Добавить</button>
-        </form>
-      </div>
+      </form>
     </div>
-  </dialog>
+  </div>
 
-  <script src="app.js"></script>
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="profileModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="profileModalTitle"></h2>
+        <button class="icon-btn" type="button" data-close="profileModal">✕</button>
+      </div>
+      <form id="profileForm" class="modal-form">
+        <label class="field">
+          <span id="lblProfileName"></span>
+          <input type="text" id="profileNameInput" required maxlength="32" />
+        </label>
+        <div class="modal-actions">
+          <div></div>
+          <div class="modal-actions-right">
+            <button type="button" class="btn-secondary" data-close="profileModal" id="btnCancelProfile"></button>
+            <button type="submit" class="btn-primary" id="btnSaveProfile"></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
 </body>
 </html>
