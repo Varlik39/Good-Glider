@@ -1,5 +1,24 @@
 const STORAGE_KEY = "planner_clean_v1";
 
+const GRADIENT_THEMES = [
+  { id: "g01", from: "#0b17b8", to: "#6c48e8", text: "#ffffff", soft: "rgba(108, 72, 232, 0.22)" },
+  { id: "g02", from: "#c8e3de", to: "#f5e3b3", text: "#131722", soft: "rgba(200, 227, 222, 0.22)" },
+  { id: "g03", from: "#ef4444", to: "#ec4899", text: "#ffffff", soft: "rgba(236, 72, 153, 0.22)" },
+  { id: "g04", from: "#edd4f7", to: "#c8d4e3", text: "#131722", soft: "rgba(217, 196, 240, 0.22)" },
+  { id: "g05", from: "#f7cf54", to: "#e898e4", text: "#17141f", soft: "rgba(247, 207, 84, 0.22)" },
+  { id: "g06", from: "#9b9cf5", to: "#b4c3cc", text: "#121521", soft: "rgba(155, 156, 245, 0.22)" },
+  { id: "g07", from: "#e68bf2", to: "#fcebf7", text: "#1d1224", soft: "rgba(230, 139, 242, 0.22)" },
+  { id: "g08", from: "#e11d48", to: "#c056b0", text: "#ffffff", soft: "rgba(225, 29, 72, 0.22)" },
+  { id: "g09", from: "#3b2c66", to: "#221ce0", text: "#ffffff", soft: "rgba(59, 44, 150, 0.28)" },
+  { id: "g10", from: "#f28c28", to: "#f2c438", text: "#1b1407", soft: "rgba(242, 140, 40, 0.22)" },
+  { id: "g11", from: "#242254", to: "#7c72c7", text: "#ffffff", soft: "rgba(124, 114, 199, 0.22)" },
+  { id: "g12", from: "#f257b2", to: "#fbd6ec", text: "#240d1b", soft: "rgba(242, 87, 178, 0.22)" },
+  { id: "g13", from: "#5e2257", to: "#d63b7a", text: "#ffffff", soft: "rgba(214, 59, 122, 0.22)" },
+  { id: "g14", from: "#c86df2", to: "#f099ea", text: "#1b0e24", soft: "rgba(200, 109, 242, 0.22)" },
+  { id: "g15", from: "#3f62e3", to: "#6c8cf5", text: "#ffffff", soft: "rgba(63, 98, 227, 0.22)" },
+  { id: "g16", from: "#9b8cf2", to: "#c9d4fa", text: "#151426", soft: "rgba(155, 140, 242, 0.22)" }
+];
+
 const I18N = {
   ru: {
     lang_btn: "UA",
@@ -34,18 +53,20 @@ const I18N = {
     new_profile: "Новый профиль",
     lbl_profile_name: "Название профиля",
     settings_title: "Настройки",
-    settings_subtitle: "Язык и данные приложения",
+    settings_subtitle: "Оформление, язык и данные приложения",
+    lbl_theme: "Градиент темы",
+    desc_theme: "Выбери стиль кнопок и акцентов",
     lbl_language: "Язык интерфейса",
     lbl_reset_data: "Сбросить все данные",
     desc_reset_data: "Удалит задачи, категории и профили в браузере",
     btn_reset: "Сбросить",
     confirm_reset: "Сбросить все данные планировщика?",
-    default_profile: "Личное",
+    default_profile: "Моё",
     cat_all: "Все",
-    cat_study: "Учёба",
+    cat_study: "Учёба / Занятия",
     cat_work: "Тренировки",
-    cat_health: "Здоровье",
-    cat_home: "Дом",
+    cat_health: "Визиты / Врачи",
+    cat_home: "Дом / Личное",
     weekdays_short: ["вс", "пн", "вт", "ср", "чт", "пт", "сб"],
     weekdays_cal: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"],
     months: [
@@ -90,7 +111,9 @@ const I18N = {
     new_profile: "Новий профіль",
     lbl_profile_name: "Назва профілю",
     settings_title: "Налаштування",
-    settings_subtitle: "Мова та дані застосунку",
+    settings_subtitle: "Оформлення, мова та дані застосунку",
+    lbl_theme: "Градієнт теми",
+    desc_theme: "Обери стиль кнопок та акцентів",
     lbl_language: "Мова інтерфейсу",
     lbl_reset_data: "Скинути всі дані",
     desc_reset_data: "Видалить завдання, категорії та профілі в браузері",
@@ -135,6 +158,7 @@ function createDefaultState(lang = "ru") {
   const pid = "p_" + Date.now();
   return {
     lang,
+    themeId: "g01",
     tab: "day",
     activeProfileId: pid,
     selectedDate: toIsoDate(new Date()),
@@ -157,8 +181,10 @@ function loadState() {
     const activeProfileId = profiles.some((p) => p.id === parsed.activeProfileId)
       ? parsed.activeProfileId
       : profiles[0].id;
+    const themeId = GRADIENT_THEMES.some((g) => g.id === parsed.themeId) ? parsed.themeId : "g01";
     return {
       lang,
+      themeId,
       tab: ["day", "week", "month", "backlog", "settings"].includes(parsed.tab) ? parsed.tab : "day",
       activeProfileId,
       selectedDate: typeof parsed.selectedDate === "string" && parsed.selectedDate ? parsed.selectedDate : fallback.selectedDate,
@@ -177,14 +203,25 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
+function applyTheme() {
+  const g = GRADIENT_THEMES.find((item) => item.id === state.themeId) || GRADIENT_THEMES[0];
+  const root = document.documentElement;
+  root.style.setProperty("--grad-from", g.from);
+  root.style.setProperty("--grad-to", g.to);
+  root.style.setProperty("--grad-text", g.text);
+  root.style.setProperty("--accent", g.to);
+  root.style.setProperty("--accent-soft", g.soft);
+}
+
 function syncDefaultProfileNameOnLangSwitch(prevLang, nextLang) {
-  const prevDefault = (I18N[prevLang] && I18N[prevLang].default_profile) || "Личное";
+  const prevDefault = (I18N[prevLang] && I18N[prevLang].default_profile) || "Моё";
   const nextDefault = (I18N[nextLang] && I18N[nextLang].default_profile) || "Моє";
   if (
     state.profiles.length === 1 &&
     (state.profiles[0].name === prevDefault ||
       state.profiles[0].name === "Личное" ||
       state.profiles[0].name === "Особисте" ||
+      state.profiles[0].name === "Моё" ||
       state.profiles[0].name === "Моє")
   ) {
     state.profiles[0].name = nextDefault;
@@ -298,6 +335,7 @@ function renderTaskRow(task, container) {
 }
 
 function renderChrome() {
+  applyTheme();
   document.documentElement.lang = state.lang;
   document.getElementById("langToggleBtn").textContent = t("lang_btn");
   document.getElementById("todayBtn").textContent = t("today");
@@ -570,6 +608,30 @@ function renderSettingsView(main) {
   document.getElementById("viewTitle").textContent = t("settings_title");
   document.getElementById("viewSubtitle").textContent = t("settings_subtitle");
 
+  const themeCard = document.createElement("div");
+  themeCard.className = "card";
+  themeCard.innerHTML = `
+    <div class="settings-label">${t("lbl_theme")}</div>
+    <div class="settings-desc">${t("desc_theme")}</div>
+    <div class="gradient-picker-grid" id="gradientPickerGrid"></div>
+  `;
+  main.appendChild(themeCard);
+
+  const pickerGrid = themeCard.querySelector("#gradientPickerGrid");
+  GRADIENT_THEMES.forEach((g) => {
+    const pillBtn = document.createElement("button");
+    pillBtn.type = "button";
+    pillBtn.className = "grad-pill-swatch" + (state.themeId === g.id ? " active" : "");
+    pillBtn.style.background = `linear-gradient(90deg, ${g.from}, ${g.to})`;
+    pillBtn.setAttribute("aria-label", g.id);
+    pillBtn.addEventListener("click", () => {
+      state.themeId = g.id;
+      saveState();
+      render();
+    });
+    pickerGrid.appendChild(pillBtn);
+  });
+
   const langCard = document.createElement("div");
   langCard.className = "card settings-row";
   langCard.innerHTML = `
@@ -787,4 +849,5 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+applyTheme();
 render();
