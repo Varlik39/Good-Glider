@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="theme-color" content="#090b0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
@@ -148,6 +148,37 @@
     </div>
   </div>
 
+  <!-- Photo OCR Schedule Modal -->
+  <div id="photoScheduleModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="photoScheduleModal"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="photoModalTitle"></h2>
+        <button class="icon-btn" type="button" data-close="photoScheduleModal">✕</button>
+      </div>
+      <div class="modal-form">
+        <div class="photo-preview-box">
+          <img id="photoPreviewImg" alt="" class="photo-preview-img hidden" />
+          <div id="photoStatusText" class="photo-status"></div>
+        </div>
+        <label class="field">
+          <span id="lblPhotoOcrText"></span>
+          <textarea id="photoOcrTextarea" rows="5"></textarea>
+        </label>
+        <div class="modal-actions">
+          <label class="btn-secondary photo-pick-label">
+            <input type="file" id="photoModalFileInput" accept="image/*" capture="environment" class="hidden" />
+            <span id="lblChooseAnotherPhoto"></span>
+          </label>
+          <div class="modal-actions-right">
+            <button type="button" class="btn-secondary" data-close="photoScheduleModal" id="btnCancelPhotoSched"></button>
+            <button type="button" class="btn-primary" id="btnApplyPhotoSched"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Profile Modal -->
   <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-backdrop" data-close="profileModal"></div>
@@ -172,6 +203,7 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <script src="./app.js"></script>
 </body>
 </html>

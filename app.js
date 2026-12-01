@@ -1,4 +1,4 @@
-const STORAGE_KEY = "planner_clean_v1";
+const STORAGE_KEY = "planner_clean_v5";
 
 const GRADIENT_THEMES = [
   { id: "g01", from: "#0b17b8", to: "#6c48e8", text: "#ffffff", soft: "rgba(108, 72, 232, 0.22)" },
@@ -39,11 +39,21 @@ const I18N = {
     btn_add: "Добавить",
     week_title: "Неделя",
     schedule_title: "Расписание",
-    schedule_subtitle: "Закинь своё расписание текстом или по дням недели",
+    schedule_subtitle: "Закинь своё расписание текстом, фото или по дням недели",
     paste_schedule_lbl: "Быстро закинуть расписание",
     paste_schedule_desc: "Каждая строка — пункт. Пример: 08:30 Математика (каб. 12) или Пн 18:00 Зал",
     paste_schedule_placeholder: "08:30 Математика\n09:25 Итальянский\n10:20 Английский",
     btn_import_schedule: "Закинуть в день",
+    btn_photo_schedule: "📷 Фото расписания",
+    photo_modal_title: "Расписание с фото",
+    photo_loading_ocr: "Распознаю текст с фото...",
+    photo_ocr_done: "Готово — проверь строки и нажми «Закинуть в день»",
+    photo_ocr_offline: "OCR недоступен без сети — впиши строки вручную ниже",
+    photo_ocr_empty: "Текст не нашёлся — впиши строки вручную ниже",
+    photo_auto_saved: "Автозаписано в расписание: {count} шт.",
+    lbl_photo_ocr_text: "Распознанные строки (можно исправить)",
+    btn_another_photo: "Другое фото",
+    btn_apply_photo_sched: "Закинуть в день",
     schedule_empty: "На этот день в расписании пока пусто",
     to_tasks_btn: "В задачи",
     added_to_tasks: "Добавлено в задачи на {date}",
@@ -69,6 +79,8 @@ const I18N = {
     settings_subtitle: "Оформление, язык и данные приложения",
     lbl_theme: "Градиент темы",
     desc_theme: "Выбери стиль кнопок и акцентов",
+    lbl_auto_photo: "Автозапись по фото",
+    desc_auto_photo: "Сразу записывать распознанные строки с фото в расписание",
     lbl_language: "Язык интерфейса",
     lbl_reset_data: "Сбросить все данные",
     desc_reset_data: "Удалит задачи, расписание и профили в браузере",
@@ -82,10 +94,6 @@ const I18N = {
     cat_home: "Дом / Личное",
     weekdays_short: ["вс", "пн", "вт", "ср", "чт", "пт", "сб"],
     weekdays_mon: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
-    months: [
-      "январь", "февраль", "март", "апрель", "май", "июнь",
-      "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"
-    ],
     months_gen: [
       "января", "февраля", "марта", "апреля", "мая", "июня",
       "июля", "августа", "сентября", "октября", "ноября", "декабря"
@@ -110,11 +118,21 @@ const I18N = {
     btn_add: "Додати",
     week_title: "Тиждень",
     schedule_title: "Розклад",
-    schedule_subtitle: "Закинь свій розклад текстом або по днях тижня",
+    schedule_subtitle: "Закинь свій розклад текстом, фото або по днях тижня",
     paste_schedule_lbl: "Швидко закинути розклад",
     paste_schedule_desc: "Кожен рядок — пункт. Приклад: 08:30 Математика (каб. 12) або Пн 18:00 Зал",
     paste_schedule_placeholder: "08:30 Математика\n09:25 Італійська\n10:20 Англійська",
     btn_import_schedule: "Закинути у день",
+    btn_photo_schedule: "📷 Фото розкладу",
+    photo_modal_title: "Розклад з фото",
+    photo_loading_ocr: "Розпізнаю текст з фото...",
+    photo_ocr_done: "Готово — перевір рядки та натисни «Закинути у день»",
+    photo_ocr_offline: "OCR недоступний без мережі — впиши рядки вручну нижче",
+    photo_ocr_empty: "Текст не знайдено — впиши рядки вручну нижче",
+    photo_auto_saved: "Автозаписано у розклад: {count} шт.",
+    lbl_photo_ocr_text: "Розпізнані рядки (можна виправити)",
+    btn_another_photo: "Інше фото",
+    btn_apply_photo_sched: "Закинути у день",
     schedule_empty: "На цей день у розкладі поки порожньо",
     to_tasks_btn: "У завдання",
     added_to_tasks: "Додано до завдань на {date}",
@@ -140,6 +158,8 @@ const I18N = {
     settings_subtitle: "Оформлення, мова та дані застосунку",
     lbl_theme: "Градієнт теми",
     desc_theme: "Обери стиль кнопок та акцентів",
+    lbl_auto_photo: "Автозапис за фото",
+    desc_auto_photo: "Одразу записувати розпізнані рядки з фото у розклад",
     lbl_language: "Мова інтерфейсу",
     lbl_reset_data: "Скинути всі дані",
     desc_reset_data: "Видалить завдання, розклад та профілі в браузері",
@@ -153,10 +173,6 @@ const I18N = {
     cat_home: "Дім / Особисте",
     weekdays_short: ["нд", "пн", "вт", "ср", "чт", "пт", "сб"],
     weekdays_mon: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"],
-    months: [
-      "січень", "лютий", "березень", "квітень", "травень", "червень",
-      "липень", "серпень", "вересень", "жовтень", "листопад", "грудень"
-    ],
     months_gen: [
       "січня", "лютого", "березня", "квітня", "травня", "червня",
       "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"
@@ -176,13 +192,17 @@ function toIsoDate(d) {
 }
 
 function parseIsoDate(str) {
-  const [y, m, d] = str.split("-").map(Number);
-  return new Date(y, m - 1, d);
+  const parts = String(str || "").split("-").map(Number);
+  if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
 }
 
 function getMondayIndex(isoStr) {
   const d = parseIsoDate(isoStr);
-  return (d.getDay() + 6) % 7; // 0 = Пн .. 6 = Вс/Нд
+  return (d.getDay() + 6) % 7;
 }
 
 function getNextDateForWeekday(monIdx) {
@@ -200,6 +220,7 @@ function createDefaultState(lang = "ru") {
   return {
     lang,
     themeId: "g01",
+    autoRecordFromPhoto: true,
     tab: "day",
     activeProfileId: pid,
     selectedDate: toIsoDate(new Date()),
@@ -228,6 +249,7 @@ function loadState() {
     return {
       lang,
       themeId,
+      autoRecordFromPhoto: typeof parsed.autoRecordFromPhoto === "boolean" ? parsed.autoRecordFromPhoto : true,
       tab: VALID_TABS.includes(mappedTab) ? mappedTab : "day",
       activeProfileId,
       selectedDate: typeof parsed.selectedDate === "string" && parsed.selectedDate ? parsed.selectedDate : fallback.selectedDate,
@@ -243,6 +265,7 @@ function loadState() {
 
 let state = loadState();
 let toastTimer = null;
+let pendingPhotoDayIdx = 0;
 
 function showToast(msg) {
   let toast = document.getElementById("miniToast");
@@ -302,7 +325,7 @@ function t(key, params = {}) {
 
 function formatLongDate(isoStr) {
   const d = parseIsoDate(isoStr);
-  const dict = I18N[state.lang];
+  const dict = I18N[state.lang] || I18N.ru;
   const wd = dict.weekdays_short[d.getDay()];
   const monthGen = dict.months_gen[d.getMonth()];
   return `${wd}, ${d.getDate()} ${monthGen}`;
@@ -542,7 +565,7 @@ function renderWeekView(main) {
 }
 
 function parseScheduleLine(rawLine, fallbackDayIdx) {
-  const line = rawLine.trim();
+  const line = String(rawLine || "").trim();
   if (!line) return null;
 
   let dayIdx = fallbackDayIdx;
@@ -568,9 +591,9 @@ function parseScheduleLine(rawLine, fallbackDayIdx) {
   }
 
   let time = "";
-  const timeMatch = rest.match(/^(\d{1,2}:\d{2})\s*[-–—]?\s*(.*)$/);
+  const timeMatch = rest.match(/^(\d{1,2}[:.]\d{2})\s*[-–—]?\s*(.*)$/);
   if (timeMatch) {
-    const [hh, mm] = timeMatch[1].split(":").map(Number);
+    const [hh, mm] = timeMatch[1].replace(".", ":").split(":").map(Number);
     if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
       time = `${pad2(hh)}:${pad2(mm)}`;
       rest = timeMatch[2].trim();
@@ -584,8 +607,35 @@ function parseScheduleLine(rawLine, fallbackDayIdx) {
     rest = rest.replace(roomMatch[0], "").trim();
   }
 
-  const title = rest || rawLine.trim();
+  const title = rest || line;
   return { dayIdx, time, title, room };
+}
+
+function importScheduleText(rawText, fallbackDayIdx) {
+  const lines = String(rawText || "").split(/\r?\n/);
+  let added = 0;
+  for (const line of lines) {
+    const parsed = parseScheduleLine(line, fallbackDayIdx);
+    if (!parsed || !parsed.title) continue;
+    state.schedule.push({
+      id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      profileId: state.activeProfileId,
+      dayIdx: parsed.dayIdx,
+      time: parsed.time,
+      title: parsed.title,
+      room: parsed.room
+    });
+    added++;
+  }
+  return added;
+}
+
+function cleanOcrLines(rawText) {
+  return String(rawText || "")
+    .split(/\r?\n/)
+    .map((l) => l.replace(/[|]/g, " ").replace(/\s+/g, " ").trim())
+    .filter((l) => l.length >= 2)
+    .join("\n");
 }
 
 function renderScheduleView(main) {
@@ -603,8 +653,7 @@ function renderScheduleView(main) {
     btn.className = "day-pill" + (idx === activeDayIdx ? " active" : "");
     btn.textContent = label;
     btn.addEventListener("click", () => {
-      const targetIso = getNextDateForWeekday(idx);
-      state.selectedDate = targetIso;
+      state.selectedDate = getNextDateForWeekday(idx);
       saveState();
       render();
     });
@@ -621,35 +670,36 @@ function renderScheduleView(main) {
 
   const textarea = document.createElement("textarea");
   textarea.rows = 3;
-  textarea.placeholder = t("paste_schedule_placeholder").replace(/\n/g, "
-");
+  textarea.placeholder = t("paste_schedule_placeholder").replace(/\n/g, "\n");
 
   const importRow = document.createElement("div");
-  importRow.style.display = "flex";
-  importRow.style.justifyContent = "flex-end";
-  importRow.style.marginTop = "8px";
+  importRow.className = "schedule-actions-row";
+
+  const photoLabel = document.createElement("label");
+  photoLabel.className = "btn-secondary photo-pick-label";
+  const photoInput = document.createElement("input");
+  photoInput.type = "file";
+  photoInput.accept = "image/*";
+  photoInput.capture = "environment";
+  photoInput.className = "hidden";
+  photoInput.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) {
+      openPhotoScheduleModal(file, activeDayIdx);
+      e.target.value = "";
+    }
+  });
+  const photoSpan = document.createElement("span");
+  photoSpan.textContent = t("btn_photo_schedule");
+  photoLabel.appendChild(photoInput);
+  photoLabel.appendChild(photoSpan);
 
   const importBtn = document.createElement("button");
   importBtn.type = "button";
   importBtn.className = "btn-primary";
   importBtn.textContent = t("btn_import_schedule");
   importBtn.addEventListener("click", () => {
-    const lines = textarea.value.split("
-");
-    let added = 0;
-    for (const line of lines) {
-      const parsed = parseScheduleLine(line, activeDayIdx);
-      if (!parsed || !parsed.title) continue;
-      state.schedule.push({
-        id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        profileId: state.activeProfileId,
-        dayIdx: parsed.dayIdx,
-        time: parsed.time,
-        title: parsed.title,
-        room: parsed.room
-      });
-      added++;
-    }
+    const added = importScheduleText(textarea.value, activeDayIdx);
     if (added > 0) {
       textarea.value = "";
       saveState();
@@ -657,7 +707,9 @@ function renderScheduleView(main) {
     }
   });
 
+  importRow.appendChild(photoLabel);
   importRow.appendChild(importBtn);
+
   importCard.appendChild(textarea);
   importCard.appendChild(importRow);
   main.appendChild(importCard);
@@ -811,6 +863,25 @@ function renderSettingsView(main) {
     pickerGrid.appendChild(pillBtn);
   });
 
+  const autoPhotoCard = document.createElement("div");
+  autoPhotoCard.className = "card settings-row anim-item";
+  autoPhotoCard.innerHTML = `
+    <div>
+      <div class="settings-label">${t("lbl_auto_photo")}</div>
+      <div class="settings-desc">${t("desc_auto_photo")}</div>
+    </div>
+  `;
+  const autoPhotoToggle = document.createElement("input");
+  autoPhotoToggle.type = "checkbox";
+  autoPhotoToggle.className = "task-check";
+  autoPhotoToggle.checked = Boolean(state.autoRecordFromPhoto);
+  autoPhotoToggle.addEventListener("change", () => {
+    state.autoRecordFromPhoto = autoPhotoToggle.checked;
+    saveState();
+  });
+  autoPhotoCard.appendChild(autoPhotoToggle);
+  main.appendChild(autoPhotoCard);
+
   const langCard = document.createElement("div");
   langCard.className = "card settings-row anim-item";
   langCard.innerHTML = `
@@ -951,6 +1022,65 @@ function openScheduleModal(item = null) {
   document.getElementById("schedTitleInput").focus();
 }
 
+async function runPhotoOcr(file) {
+  const statusEl = document.getElementById("photoStatusText");
+  const taEl = document.getElementById("photoOcrTextarea");
+  statusEl.textContent = t("photo_loading_ocr");
+
+  if (!window.Tesseract || typeof window.Tesseract.recognize !== "function") {
+    statusEl.textContent = t("photo_ocr_offline");
+    return;
+  }
+
+  try {
+    const langHint = state.lang === "uk" ? "ukr+rus+eng" : "rus+eng+ita";
+    const result = await window.Tesseract.recognize(file, langHint);
+    const cleaned = cleanOcrLines(result && result.data && result.data.text);
+    if (cleaned) {
+      taEl.value = cleaned;
+      if (state.autoRecordFromPhoto) {
+        const added = importScheduleText(cleaned, pendingPhotoDayIdx);
+        if (added > 0) {
+          saveState();
+          render();
+          showToast(t("photo_auto_saved", { count: added }));
+          statusEl.textContent = t("photo_auto_saved", { count: added });
+          return;
+        }
+      }
+      statusEl.textContent = t("photo_ocr_done");
+    } else {
+      statusEl.textContent = t("photo_ocr_empty");
+    }
+  } catch {
+    statusEl.textContent = t("photo_ocr_offline");
+  }
+}
+
+function openPhotoScheduleModal(file, dayIdx) {
+  pendingPhotoDayIdx = dayIdx;
+  const modal = document.getElementById("photoScheduleModal");
+  const img = document.getElementById("photoPreviewImg");
+  const ta = document.getElementById("photoOcrTextarea");
+
+  document.getElementById("photoModalTitle").textContent = t("photo_modal_title");
+  document.getElementById("lblPhotoOcrText").textContent = t("lbl_photo_ocr_text");
+  document.getElementById("lblChooseAnotherPhoto").textContent = t("btn_another_photo");
+  document.getElementById("btnCancelPhotoSched").textContent = t("btn_cancel");
+  document.getElementById("btnApplyPhotoSched").textContent = t("btn_apply_photo_sched");
+
+  ta.value = "";
+  const reader = new FileReader();
+  reader.onload = () => {
+    img.src = String(reader.result || "");
+    img.classList.remove("hidden");
+  };
+  reader.readAsDataURL(file);
+
+  modal.classList.remove("hidden");
+  runPhotoOcr(file);
+}
+
 function closeModal(id) {
   document.getElementById(id).classList.add("hidden");
 }
@@ -1043,6 +1173,24 @@ document.getElementById("deleteSchedBtn").addEventListener("click", () => {
   saveState();
   closeModal("scheduleModal");
   render();
+});
+
+document.getElementById("photoModalFileInput").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (file) {
+    openPhotoScheduleModal(file, pendingPhotoDayIdx);
+    e.target.value = "";
+  }
+});
+
+document.getElementById("btnApplyPhotoSched").addEventListener("click", () => {
+  const ta = document.getElementById("photoOcrTextarea");
+  const added = importScheduleText(ta.value, pendingPhotoDayIdx);
+  if (added > 0) {
+    saveState();
+    closeModal("photoScheduleModal");
+    render();
+  }
 });
 
 document.getElementById("addProfileBtn").addEventListener("click", () => {
