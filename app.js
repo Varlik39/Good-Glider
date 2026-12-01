@@ -617,9 +617,59 @@ function preprocessImageForOcr(file) {
   });
 }
 
+const KNOWN_SUBJECTS = [
+  { re: /\bmatematica\s*applicata\b/i, label: "Matematica applicata" },
+  { re: /\beconomia\s*aziendale\b/i, label: "Economia aziendale" },
+  { re: /\btrattamento\s*testi\b/i, label: "Trattamento testi" },
+  { re: /\bsc\.?\s*motorie\b/i, label: "Sc. motorie" },
+  { re: /\bdisegno\s*\+?\s*arte\b/i, label: "Disegno + arte" },
+  { re: /\binglese\b/i, label: "Inglese" },
+  { re: /\bfrancese\b/i, label: "Francese" },
+  { re: /\bspagnolo\b/i, label: "Spagnolo" },
+  { re: /\bitaliano\b/i, label: "Italiano" },
+  { re: /\bstoria\b/i, label: "Storia" },
+  { re: /\bgeografia\b/i, label: "Geografia" },
+  { re: /\bscienze\b/i, label: "Scienze" },
+  { re: /\bdiritto\b/i, label: "Diritto" },
+  { re: /\bfisica\b/i, label: "Fisica" },
+  { re: /\binformatica\b/i, label: "Informatica" },
+  { re: /\breligione\b/i, label: "Religione" },
+  { re: /\bmatematica\b/i, label: "Matematica" }
+];
+
+const TEACHER_WORDS_RE = /\b(COLLOGROSSO|SANTANGELO|BIGERNI|GIORGI|MAPELLI|PANNUTI|RAFFAELE|DIOLOSA|DIOLOSÀ|LASI|LIGUORI|D'ASCOLI|DASCOLI|SAGULO|DIMATTIA|MALACRIDA|TRENTO|MANFREDINI|MIRABILE|ANTONGIROLAMI|FORMAGGIA|CALI|LUCCHINI|TUVERI|COTRONEO|SCIUTO|MAROTTA|FORMISANO|MANCINO|LUPO|CUOMO|SCHICCHI|CON|SU)\b/gi;
+
+function extractCleanSubjectTitle(rawTitle) {
+  let s = String(rawTitle || "").trim();
+  if (!s) return "";
+
+  const matchedSubjects = [];
+  for (const subj of KNOWN_SUBJECTS) {
+    if (subj.re.test(s)) {
+      matchedSubjects.push(subj.label);
+    }
+  }
+  if (matchedSubjects.length) {
+    return Array.from(new Set(matchedSubjects)).join(" / ");
+  }
+
+  s = s.replace(TEACHER_WORDS_RE, " ").replace(/[(),.:;\/]+/g, " ").replace(/\s+/g, " ").trim();
+  const words = s.split(" ").filter(Boolean);
+  const deduped = [];
+  for (const w of words) {
+    if (!deduped.length || deduped[deduped.length - 1].toLowerCase() !== w.toLowerCase()) {
+      deduped.push(w);
+    }
+  }
+  return deduped.join(" ").trim();
+}
+
 function parseScheduleLine(rawLine, fallbackDayIdx) {
   let line = String(rawLine || "").replace(/[|]/g, " ").replace(/\s+/g, " ").trim();
   if (!line) return null;
+  if (/^(lunedi|lunedì|martedi|martedì|mercoledi|mercoledì|giovedi|giovedì|venerdi|venerdì|sabato|domenica|1at|1ba|orario\b)/i.test(line)) {
+    return null;
+  }
 
   let dayIdx = fallbackDayIdx;
   let rest = line;
@@ -672,8 +722,8 @@ function parseScheduleLine(rawLine, fallbackDayIdx) {
     }
   }
 
-  rest = rest.replace(/[,;]+$/g, "").replace(/\s{2,}/g, " ").trim();
-  const title = rest || line;
+  const title = extractCleanSubjectTitle(rest);
+  if (!title) return null;
   return { dayIdx, time, title, room };
 }
 
@@ -683,6 +733,14 @@ function importScheduleText(rawText, fallbackDayIdx) {
   for (const line of lines) {
     const parsed = parseScheduleLine(line, fallbackDayIdx);
     if (!parsed || !parsed.title) continue;
+    const isDup = state.schedule.some(
+      (x) =>
+        x.profileId === state.activeProfileId &&
+        x.dayIdx === parsed.dayIdx &&
+        (x.time || "") === (parsed.time || "") &&
+        x.title.toLowerCase() === parsed.title.toLowerCase()
+    );
+    if (isDup) continue;
     state.schedule.push({
       id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
       profileId: state.activeProfileId,
