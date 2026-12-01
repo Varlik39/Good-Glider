@@ -1,22 +1,14 @@
-const STORAGE_KEY = "planner_clean_v6";
+const STORAGE_KEY = "planner_clean_v7";
 
 const GRADIENT_THEMES = [
-  { id: "g01", from: "#0b17b8", to: "#6c48e8", text: "#ffffff", soft: "rgba(108, 72, 232, 0.24)", bg: "#090b0f", surface: "rgba(18, 22, 31, 0.92)", surface2: "rgba(27, 33, 46, 0.97)", border: "rgba(129, 140, 248, 0.18)" },
-  { id: "g02", from: "#2dd4bf", to: "#f59e0b", text: "#0f172a", soft: "rgba(45, 212, 191, 0.22)", bg: "#081012", surface: "rgba(15, 29, 33, 0.92)", surface2: "rgba(23, 41, 46, 0.97)", border: "rgba(45, 212, 191, 0.22)" },
-  { id: "g03", from: "#ef4444", to: "#ec4899", text: "#ffffff", soft: "rgba(236, 72, 153, 0.24)", bg: "#10080c", surface: "rgba(31, 16, 24, 0.92)", surface2: "rgba(45, 24, 35, 0.97)", border: "rgba(236, 72, 153, 0.22)" },
-  { id: "g04", from: "#c084fc", to: "#60a5fa", text: "#0f172a", soft: "rgba(192, 132, 252, 0.22)", bg: "#090c14", surface: "rgba(19, 24, 38, 0.92)", surface2: "rgba(28, 35, 54, 0.97)", border: "rgba(147, 197, 253, 0.22)" },
-  { id: "g05", from: "#eab308", to: "#e879f9", text: "#140f1a", soft: "rgba(232, 121, 249, 0.22)", bg: "#100b14", surface: "rgba(29, 19, 36, 0.92)", surface2: "rgba(42, 28, 52, 0.97)", border: "rgba(232, 121, 249, 0.22)" },
-  { id: "g06", from: "#818cf8", to: "#38bdf8", text: "#0b1120", soft: "rgba(56, 189, 248, 0.22)", bg: "#070d14", surface: "rgba(15, 25, 38, 0.92)", surface2: "rgba(22, 36, 54, 0.97)", border: "rgba(56, 189, 248, 0.22)" },
-  { id: "g07", from: "#e879f9", to: "#f472b6", text: "#1c0b18", soft: "rgba(232, 121, 249, 0.24)", bg: "#120810", surface: "rgba(33, 16, 30, 0.92)", surface2: "rgba(48, 24, 44, 0.97)", border: "rgba(244, 114, 182, 0.24)" },
-  { id: "g08", from: "#e11d48", to: "#a855f7", text: "#ffffff", soft: "rgba(225, 29, 72, 0.24)", bg: "#110712", surface: "rgba(31, 15, 33, 0.92)", surface2: "rgba(45, 22, 48, 0.97)", border: "rgba(225, 29, 72, 0.24)" },
-  { id: "g09", from: "#3b2c66", to: "#221ce0", text: "#ffffff", soft: "rgba(79, 70, 229, 0.28)", bg: "#080714", surface: "rgba(18, 16, 38, 0.92)", surface2: "rgba(27, 24, 56, 0.97)", border: "rgba(99, 102, 241, 0.26)" },
-  { id: "g10", from: "#f97316", to: "#eab308", text: "#171106", soft: "rgba(249, 115, 22, 0.24)", bg: "#110c06", surface: "rgba(31, 22, 12, 0.92)", surface2: "rgba(45, 32, 18, 0.97)", border: "rgba(249, 115, 22, 0.24)" },
-  { id: "g11", from: "#4f46e5", to: "#a78bfa", text: "#ffffff", soft: "rgba(167, 139, 250, 0.24)", bg: "#0a0914", surface: "rgba(21, 19, 38, 0.92)", surface2: "rgba(31, 28, 56, 0.97)", border: "rgba(167, 139, 250, 0.24)" },
-  { id: "g12", from: "#ec4899", to: "#fb7185", text: "#ffffff", soft: "rgba(236, 72, 153, 0.24)", bg: "#12080d", surface: "rgba(34, 15, 25, 0.92)", surface2: "rgba(49, 22, 36, 0.97)", border: "rgba(251, 113, 133, 0.24)" },
-  { id: "g13", from: "#9d174d", to: "#f43f5e", text: "#ffffff", soft: "rgba(244, 63, 94, 0.24)", bg: "#12070d", surface: "rgba(33, 14, 24, 0.92)", surface2: "rgba(48, 21, 35, 0.97)", border: "rgba(244, 63, 94, 0.24)" },
-  { id: "g14", from: "#a855f7", to: "#ec4899", text: "#ffffff", soft: "rgba(168, 85, 247, 0.24)", bg: "#100814", surface: "rgba(30, 15, 38, 0.92)", surface2: "rgba(44, 22, 55, 0.97)", border: "rgba(192, 132, 252, 0.24)" },
-  { id: "g15", from: "#2563eb", to: "#38bdf8", text: "#ffffff", soft: "rgba(37, 99, 235, 0.25)", bg: "#070c14", surface: "rgba(14, 23, 38, 0.92)", surface2: "rgba(21, 34, 56, 0.97)", border: "rgba(56, 189, 248, 0.24)" },
-  { id: "g16", from: "#7c3aed", to: "#60a5fa", text: "#ffffff", soft: "rgba(124, 58, 237, 0.24)", bg: "#090b14", surface: "rgba(18, 21, 38, 0.92)", surface2: "rgba(27, 31, 56, 0.97)", border: "rgba(129, 140, 248, 0.24)" }
+  { id: "g01", name: "Neon Indigo", from: "#2563eb", to: "#9333ea", text: "#ffffff", soft: "rgba(147, 51, 234, 0.26)", bg: "#090b14", surface: "#131829", surface2: "#1c233b", border: "#3b4675" },
+  { id: "g02", name: "Cyan Amber", from: "#06b6d4", to: "#f59e0b", text: "#091014", soft: "rgba(6, 182, 212, 0.24)", bg: "#071216", surface: "#0e2229", surface2: "#16323c", border: "#1f5a6b" },
+  { id: "g03", name: "Crimson Rose", from: "#ef4444", to: "#ec4899", text: "#ffffff", soft: "rgba(239, 68, 68, 0.25)", bg: "#14080d", surface: "#261019", surface2: "#361624", border: "#752443" },
+  { id: "g04", name: "Emerald Lime", from: "#10b981", to: "#84cc16", text: "#07130b", soft: "rgba(16, 185, 129, 0.24)", bg: "#07120c", surface: "#0e2418", surface2: "#153322", border: "#226640" },
+  { id: "g05", name: "Sunset Fire", from: "#f97316", to: "#e11d48", text: "#ffffff", soft: "rgba(249, 115, 22, 0.25)", bg: "#140a07", surface: "#26130d", surface2: "#361a12", border: "#78351d" },
+  { id: "g06", name: "Electric Sky", from: "#38bdf8", to: "#6366f1", text: "#08101c", soft: "rgba(56, 189, 248, 0.24)", bg: "#070e1a", surface: "#0e1c33", surface2: "#16294a", border: "#284d87" },
+  { id: "g07", name: "Violet Berry", from: "#c026d3", to: "#f43f5e", text: "#ffffff", soft: "rgba(192, 38, 211, 0.25)", bg: "#140714", surface: "#260e26", surface2: "#361436", border: "#732273" },
+  { id: "g08", name: "Gold Royal", from: "#eab308", to: "#7c3aed", text: "#0e0b16", soft: "rgba(234, 179, 8, 0.24)", bg: "#0e0b17", surface: "#1b152b", surface2: "#261e3d", border: "#4d3c7a" }
 ];
 
 const I18N = {
@@ -42,20 +34,20 @@ const I18N = {
     bought_removed: "Купленные позиции убраны",
     week_title: "Неделя",
     schedule_title: "Расписание",
-    schedule_subtitle: "Закинь своё расписание текстом, фото или по дням недели",
+    schedule_subtitle: "Вставь текст, выбери скриншот/фото или заполни по дням",
     paste_schedule_lbl: "Быстро закинуть расписание",
     paste_schedule_desc: "Каждая строка — пункт. Пример: 08:30 Математика (каб. 12) или Пн 18:00 Зал",
     paste_schedule_placeholder: "08:30 Математика\n09:25 Итальянский\n10:20 Английский",
     btn_import_schedule: "Закинуть в день",
-    btn_photo_schedule: "📷 Фото расписания",
-    photo_modal_title: "Расписание с фото",
-    photo_loading_ocr: "Распознаю текст с фото...",
+    btn_photo_schedule: "🖼️ Скриншот / фото",
+    photo_modal_title: "Расписание с фото или скриншота",
+    photo_loading_ocr: "Распознаю текст...",
     photo_ocr_done: "Готово — проверь строки и нажми «Закинуть в день»",
     photo_ocr_offline: "OCR недоступен без сети — впиши строки вручную ниже",
     photo_ocr_empty: "Текст не нашёлся — впиши строки вручную ниже",
     photo_auto_saved: "Автозаписано в расписание: {count} шт.",
     lbl_photo_ocr_text: "Распознанные строки (можно исправить)",
-    btn_another_photo: "Другое фото",
+    btn_another_photo: "Выбрать другой файл",
     btn_apply_photo_sched: "Закинуть в день",
     schedule_empty: "На этот день в расписании пока пусто",
     to_tasks_btn: "В день",
@@ -80,13 +72,13 @@ const I18N = {
     lbl_profile_name: "Название профиля",
     settings_title: "Настройки",
     settings_subtitle: "Оформление, язык и данные приложения",
-    lbl_theme: "Тема и градиент",
-    desc_theme: "Меняет фон, карточки, свечение и акценты",
-    lbl_auto_photo: "Автозапись по фото",
-    desc_auto_photo: "Сразу записывать распознанные строки с фото в расписание",
+    lbl_theme: "Тема оформления",
+    desc_theme: "Меняет фон, карточки, рамки и градиентные акценты",
+    lbl_auto_photo: "Автозапись по фото / скриншоту",
+    desc_auto_photo: "Сразу записывать распознанные строки в расписание",
     lbl_language: "Язык интерфейса",
     lbl_reset_data: "Сбросить все данные",
-    desc_reset_data: "Удалит задачи, покупки, расписание и профили",
+    desc_reset_data: "Удалит задачи, покупки, расписание и профілі",
     btn_reset: "Сбросить",
     confirm_reset: "Сбросить все данные планировщика?",
     default_profile: "Моё",
@@ -124,20 +116,20 @@ const I18N = {
     bought_removed: "Куплені позиції прибрано",
     week_title: "Тиждень",
     schedule_title: "Розклад",
-    schedule_subtitle: "Закинь свій розклад текстом, фото або по днях тижня",
+    schedule_subtitle: "Встав текст, обери скріншот/фото або заповни по днях",
     paste_schedule_lbl: "Швидко закинути розклад",
     paste_schedule_desc: "Кожен рядок — пункт. Приклад: 08:30 Математика (каб. 12) або Пн 18:00 Зал",
     paste_schedule_placeholder: "08:30 Математика\n09:25 Італійська\n10:20 Англійська",
     btn_import_schedule: "Закинути у день",
-    btn_photo_schedule: "📷 Фото розкладу",
-    photo_modal_title: "Розклад з фото",
-    photo_loading_ocr: "Розпізнаю текст з фото...",
+    btn_photo_schedule: "🖼️ Скріншот / фото",
+    photo_modal_title: "Розклад з фото або скріншота",
+    photo_loading_ocr: "Розпізнаю текст...",
     photo_ocr_done: "Готово — перевір рядки та натисни «Закинути у день»",
     photo_ocr_offline: "OCR недоступний без мережі — впиши рядки вручну нижче",
     photo_ocr_empty: "Текст не знайдено — впиши рядки вручну нижче",
     photo_auto_saved: "Автозаписано у розклад: {count} шт.",
     lbl_photo_ocr_text: "Розпізнані рядки (можна виправити)",
-    btn_another_photo: "Інше фото",
+    btn_another_photo: "Обрати інший файл",
     btn_apply_photo_sched: "Закинути у день",
     schedule_empty: "На цей день у розкладі поки порожньо",
     to_tasks_btn: "У день",
@@ -162,10 +154,10 @@ const I18N = {
     lbl_profile_name: "Назва профілю",
     settings_title: "Налаштування",
     settings_subtitle: "Оформлення, мова та дані застосунку",
-    lbl_theme: "Тема та градієнт",
-    desc_theme: "Змінює фон, картки, сяйво та акценти",
-    lbl_auto_photo: "Автозапис за фото",
-    desc_auto_photo: "Одразу записувати розпізнані рядки з фото у розклад",
+    lbl_theme: "Тема оформлення",
+    desc_theme: "Змінює фон, картки, рамки та градієнтні акценти",
+    lbl_auto_photo: "Автозапис за фото / скріншотом",
+    desc_auto_photo: "Одразу записувати розпізнані рядки у розклад",
     lbl_language: "Мова інтерфейсу",
     lbl_reset_data: "Скинути всі дані",
     desc_reset_data: "Видалить завдання, покупки, розклад та профілі",
@@ -310,6 +302,11 @@ function applyTheme() {
   root.style.setProperty("--grad-text", g.text);
   root.style.setProperty("--accent", g.to);
   root.style.setProperty("--accent-soft", g.soft);
+  root.dataset.themeId = g.id;
+
+  document.body.style.backgroundColor = g.bg;
+  document.body.style.backgroundImage = `radial-gradient(circle at 50% -10%, ${g.soft}, transparent 60%)`;
+
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) metaTheme.setAttribute("content", g.bg);
 }
@@ -699,7 +696,6 @@ function renderScheduleView(main) {
   const photoInput = document.createElement("input");
   photoInput.type = "file";
   photoInput.accept = "image/*";
-  photoInput.capture = "environment";
   photoInput.className = "hidden";
   photoInput.addEventListener("change", (e) => {
     const file = e.target.files && e.target.files[0];
@@ -927,28 +923,34 @@ function renderSettingsView(main) {
   document.getElementById("viewTitle").textContent = t("settings_title");
   document.getElementById("viewSubtitle").textContent = t("settings_subtitle");
 
+  const activeTheme = GRADIENT_THEMES.find((item) => item.id === state.themeId) || GRADIENT_THEMES[0];
+
   const themeCard = document.createElement("div");
   themeCard.className = "card anim-item";
   themeCard.innerHTML = `
-    <div class="settings-label">${t("lbl_theme")}</div>
+    <div class="settings-label">${t("lbl_theme")} — <span style="color:${activeTheme.to}">${activeTheme.name}</span></div>
     <div class="settings-desc">${t("desc_theme")}</div>
-    <div class="gradient-picker-grid" id="gradientPickerGrid"></div>
+    <div class="theme-cards-grid" id="gradientPickerGrid"></div>
   `;
   main.appendChild(themeCard);
 
   const pickerGrid = themeCard.querySelector("#gradientPickerGrid");
   GRADIENT_THEMES.forEach((g) => {
-    const pillBtn = document.createElement("button");
-    pillBtn.type = "button";
-    pillBtn.className = "grad-pill-swatch" + (state.themeId === g.id ? " active" : "");
-    pillBtn.style.background = `linear-gradient(90deg, ${g.from}, ${g.to})`;
-    pillBtn.setAttribute("aria-label", g.id);
-    pillBtn.addEventListener("click", () => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-option-btn" + (state.themeId === g.id ? " active" : "");
+    btn.style.background = g.surface;
+    btn.style.borderColor = state.themeId === g.id ? g.to : g.border;
+    btn.innerHTML = `
+      <span class="theme-grad-bar" style="background: linear-gradient(90deg, ${g.from}, ${g.to});"></span>
+      <span class="theme-option-name" style="color: ${state.themeId === g.id ? g.to : '#e5e7eb'};">${g.name}</span>
+    `;
+    btn.addEventListener("click", () => {
       state.themeId = g.id;
       saveState();
       render();
     });
-    pickerGrid.appendChild(pillBtn);
+    pickerGrid.appendChild(btn);
   });
 
   const autoPhotoCard = document.createElement("div");
@@ -1263,13 +1265,17 @@ document.getElementById("deleteSchedBtn").addEventListener("click", () => {
   render();
 });
 
-document.getElementById("photoModalFileInput").addEventListener("change", (e) => {
-  const file = e.target.files && e.target.files[0];
-  if (file) {
-    openPhotoScheduleModal(file, pendingPhotoDayIdx);
-    e.target.value = "";
-  }
-});
+const photoModalInput = document.getElementById("photoModalFileInput");
+if (photoModalInput) {
+  photoModalInput.removeAttribute("capture");
+  photoModalInput.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) {
+      openPhotoScheduleModal(file, pendingPhotoDayIdx);
+      e.target.value = "";
+    }
+  });
+}
 
 document.getElementById("btnApplyPhotoSched").addEventListener("click", () => {
   const ta = document.getElementById("photoOcrTextarea");
