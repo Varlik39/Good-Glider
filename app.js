@@ -11,6 +11,16 @@ const GRADIENT_THEMES = [
   { id: "g08", name: "Gold Royal", from: "#eab308", to: "#7c3aed", text: "#0e0b16", soft: "rgba(234, 179, 8, 0.24)", bg: "#0e0b17", surface: "#1b152b", surface2: "#261e3d", border: "#4d3c7a" }
 ];
 
+const LESSON_TIME_MAP = {
+  "1": "08:00",
+  "2": "09:00",
+  "3": "10:00",
+  "4": "11:00",
+  "5": "12:00",
+  "6": "13:00",
+  "7": "14:00"
+};
+
 const I18N = {
   ru: {
     lang_btn: "UA",
@@ -78,7 +88,7 @@ const I18N = {
     desc_auto_photo: "Сразу записывать распознанные строки в расписание",
     lbl_language: "Язык интерфейса",
     lbl_reset_data: "Сбросить все данные",
-    desc_reset_data: "Удалит задачи, покупки, расписание и профілі",
+    desc_reset_data: "Удалит задачи, покупки, расписание и профили",
     btn_reset: "Сбросить",
     confirm_reset: "Сбросить все данные планировщика?",
     default_profile: "Моё",
@@ -580,24 +590,51 @@ function renderWeekView(main) {
   });
 }
 
+function preprocessImageForOcr(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const scale = Math.max(1.5, Math.min(3, 1800 / Math.max(img.width || 1, 1)));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.filter = "contrast(1.45) brightness(1.08) grayscale(1)";
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas);
+        } catch {
+          resolve(file);
+        }
+      };
+      img.onerror = () => resolve(file);
+      img.src = String(reader.result || "");
+    };
+    reader.onerror = () => resolve(file);
+    reader.readAsDataURL(file);
+  });
+}
+
 function parseScheduleLine(rawLine, fallbackDayIdx) {
-  const line = String(rawLine || "").trim();
+  let line = String(rawLine || "").replace(/[|]/g, " ").replace(/\s+/g, " ").trim();
   if (!line) return null;
 
   let dayIdx = fallbackDayIdx;
   let rest = line;
 
   const dayMap = {
-    "пн": 0, "пон": 0, "понедельник": 0, "понеділок": 0, "mon": 0,
-    "вт": 1, "вторник": 1, "вівторок": 1, "tue": 1,
-    "ср": 2, "срд": 2, "среда": 2, "середа": 2, "wed": 2,
-    "чт": 3, "четверг": 3, "четвер": 3, "thu": 3,
-    "пт": 4, "пятница": 4, "п'ятниця": 4, "пятниця": 4, "fri": 4,
-    "сб": 5, "суббота": 5, "субота": 5, "sat": 5,
-    "вс": 6, "нд": 6, "воскресенье": 6, "неділя": 6, "sun": 6
+    "пн": 0, "пон": 0, "понедельник": 0, "понеділок": 0, "mon": 0, "lun": 0, "lunedi": 0, "lunedì": 0,
+    "вт": 1, "вторник": 1, "вівторок": 1, "tue": 1, "mar": 1, "martedi": 1, "martedì": 1,
+    "ср": 2, "срд": 2, "среда": 2, "середа": 2, "wed": 2, "mer": 2, "mercoledi": 2, "mercoledì": 2,
+    "чт": 3, "четверг": 3, "четвер": 3, "thu": 3, "gio": 3, "giovedi": 3, "giovedì": 3,
+    "пт": 4, "пятница": 4, "п'ятниця": 4, "пятниця": 4, "fri": 4, "ven": 4, "venerdi": 4, "venerdì": 4,
+    "сб": 5, "суббота": 5, "субота": 5, "sat": 5, "sab": 5, "sabato": 5,
+    "вс": 6, "нд": 6, "воскресенье": 6, "неділя": 6, "sun": 6, "dom": 6, "domenica": 6
   };
 
-  const dayMatch = rest.match(/^([а-яіїєёa-z']+)[.,:\s-]+(.*)$/i);
+  const dayMatch = rest.match(/^([а-яіїєёa-zàèéìòù']+)[.,:\s-]+(.*)$/i);
   if (dayMatch) {
     const token = dayMatch[1].toLowerCase();
     if (Object.prototype.hasOwnProperty.call(dayMap, token)) {
@@ -614,6 +651,12 @@ function parseScheduleLine(rawLine, fallbackDayIdx) {
       time = `${pad2(hh)}:${pad2(mm)}`;
       rest = timeMatch[2].trim();
     }
+  } else {
+    const lessonNumMatch = rest.match(/^([1-7])(?:[.:)]|\s+(?=[a-zà-ÿа-яіїєё]))\s*(.*)$/i);
+    if (lessonNumMatch && LESSON_TIME_MAP[lessonNumMatch[1]]) {
+      time = LESSON_TIME_MAP[lessonNumMatch[1]];
+      rest = lessonNumMatch[2].trim();
+    }
   }
 
   let room = "";
@@ -621,8 +664,15 @@ function parseScheduleLine(rawLine, fallbackDayIdx) {
   if (roomMatch) {
     room = roomMatch[1].trim();
     rest = rest.replace(roomMatch[0], "").trim();
+  } else {
+    const codeMatch = rest.match(/\b((?:LINGUE|SCI|DIR-ECO|LET|MAT|INF|DIS|GEO|REL)\s*\d{1,2}|PALESTRA|LAB\.\s*INFO\.\s*\d)\b/i);
+    if (codeMatch) {
+      room = codeMatch[1].toUpperCase().replace(/\s+/g, " ");
+      rest = rest.replace(codeMatch[0], "").trim();
+    }
   }
 
+  rest = rest.replace(/[,;]+$/g, "").replace(/\s{2,}/g, " ").trim();
   const title = rest || line;
   return { dayIdx, time, title, room };
 }
@@ -1123,8 +1173,9 @@ async function runPhotoOcr(file) {
   }
 
   try {
-    const langHint = state.lang === "uk" ? "ukr+rus+eng" : "rus+eng+ita";
-    const result = await window.Tesseract.recognize(file, langHint);
+    const sourceForOcr = await preprocessImageForOcr(file);
+    const langHint = "ita+eng+rus";
+    const result = await window.Tesseract.recognize(sourceForOcr, langHint);
     const cleaned = cleanOcrLines(result && result.data && result.data.text);
     if (cleaned) {
       taEl.value = cleaned;
