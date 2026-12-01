@@ -1,22 +1,22 @@
-const STORAGE_KEY = "planner_clean_v5";
+const STORAGE_KEY = "planner_clean_v6";
 
 const GRADIENT_THEMES = [
-  { id: "g01", from: "#0b17b8", to: "#6c48e8", text: "#ffffff", soft: "rgba(108, 72, 232, 0.22)" },
-  { id: "g02", from: "#c8e3de", to: "#f5e3b3", text: "#131722", soft: "rgba(200, 227, 222, 0.22)" },
-  { id: "g03", from: "#ef4444", to: "#ec4899", text: "#ffffff", soft: "rgba(236, 72, 153, 0.22)" },
-  { id: "g04", from: "#edd4f7", to: "#c8d4e3", text: "#131722", soft: "rgba(217, 196, 240, 0.22)" },
-  { id: "g05", from: "#f7cf54", to: "#e898e4", text: "#17141f", soft: "rgba(247, 207, 84, 0.22)" },
-  { id: "g06", from: "#9b9cf5", to: "#b4c3cc", text: "#121521", soft: "rgba(155, 156, 245, 0.22)" },
-  { id: "g07", from: "#e68bf2", to: "#fcebf7", text: "#1d1224", soft: "rgba(230, 139, 242, 0.22)" },
-  { id: "g08", from: "#e11d48", to: "#c056b0", text: "#ffffff", soft: "rgba(225, 29, 72, 0.22)" },
-  { id: "g09", from: "#3b2c66", to: "#221ce0", text: "#ffffff", soft: "rgba(59, 44, 150, 0.28)" },
-  { id: "g10", from: "#f28c28", to: "#f2c438", text: "#1b1407", soft: "rgba(242, 140, 40, 0.22)" },
-  { id: "g11", from: "#242254", to: "#7c72c7", text: "#ffffff", soft: "rgba(124, 114, 199, 0.22)" },
-  { id: "g12", from: "#f257b2", to: "#fbd6ec", text: "#240d1b", soft: "rgba(242, 87, 178, 0.22)" },
-  { id: "g13", from: "#5e2257", to: "#d63b7a", text: "#ffffff", soft: "rgba(214, 59, 122, 0.22)" },
-  { id: "g14", from: "#c86df2", to: "#f099ea", text: "#1b0e24", soft: "rgba(200, 109, 242, 0.22)" },
-  { id: "g15", from: "#3f62e3", to: "#6c8cf5", text: "#ffffff", soft: "rgba(63, 98, 227, 0.22)" },
-  { id: "g16", from: "#9b8cf2", to: "#c9d4fa", text: "#151426", soft: "rgba(155, 140, 242, 0.22)" }
+  { id: "g01", from: "#0b17b8", to: "#6c48e8", text: "#ffffff", soft: "rgba(108, 72, 232, 0.24)", bg: "#090b0f", surface: "rgba(18, 22, 31, 0.92)", surface2: "rgba(27, 33, 46, 0.97)", border: "rgba(129, 140, 248, 0.18)" },
+  { id: "g02", from: "#2dd4bf", to: "#f59e0b", text: "#0f172a", soft: "rgba(45, 212, 191, 0.22)", bg: "#081012", surface: "rgba(15, 29, 33, 0.92)", surface2: "rgba(23, 41, 46, 0.97)", border: "rgba(45, 212, 191, 0.22)" },
+  { id: "g03", from: "#ef4444", to: "#ec4899", text: "#ffffff", soft: "rgba(236, 72, 153, 0.24)", bg: "#10080c", surface: "rgba(31, 16, 24, 0.92)", surface2: "rgba(45, 24, 35, 0.97)", border: "rgba(236, 72, 153, 0.22)" },
+  { id: "g04", from: "#c084fc", to: "#60a5fa", text: "#0f172a", soft: "rgba(192, 132, 252, 0.22)", bg: "#090c14", surface: "rgba(19, 24, 38, 0.92)", surface2: "rgba(28, 35, 54, 0.97)", border: "rgba(147, 197, 253, 0.22)" },
+  { id: "g05", from: "#eab308", to: "#e879f9", text: "#140f1a", soft: "rgba(232, 121, 249, 0.22)", bg: "#100b14", surface: "rgba(29, 19, 36, 0.92)", surface2: "rgba(42, 28, 52, 0.97)", border: "rgba(232, 121, 249, 0.22)" },
+  { id: "g06", from: "#818cf8", to: "#38bdf8", text: "#0b1120", soft: "rgba(56, 189, 248, 0.22)", bg: "#070d14", surface: "rgba(15, 25, 38, 0.92)", surface2: "rgba(22, 36, 54, 0.97)", border: "rgba(56, 189, 248, 0.22)" },
+  { id: "g07", from: "#e879f9", to: "#f472b6", text: "#1c0b18", soft: "rgba(232, 121, 249, 0.24)", bg: "#120810", surface: "rgba(33, 16, 30, 0.92)", surface2: "rgba(48, 24, 44, 0.97)", border: "rgba(244, 114, 182, 0.24)" },
+  { id: "g08", from: "#e11d48", to: "#a855f7", text: "#ffffff", soft: "rgba(225, 29, 72, 0.24)", bg: "#110712", surface: "rgba(31, 15, 33, 0.92)", surface2: "rgba(45, 22, 48, 0.97)", border: "rgba(225, 29, 72, 0.24)" },
+  { id: "g09", from: "#3b2c66", to: "#221ce0", text: "#ffffff", soft: "rgba(79, 70, 229, 0.28)", bg: "#080714", surface: "rgba(18, 16, 38, 0.92)", surface2: "rgba(27, 24, 56, 0.97)", border: "rgba(99, 102, 241, 0.26)" },
+  { id: "g10", from: "#f97316", to: "#eab308", text: "#171106", soft: "rgba(249, 115, 22, 0.24)", bg: "#110c06", surface: "rgba(31, 22, 12, 0.92)", surface2: "rgba(45, 32, 18, 0.97)", border: "rgba(249, 115, 22, 0.24)" },
+  { id: "g11", from: "#4f46e5", to: "#a78bfa", text: "#ffffff", soft: "rgba(167, 139, 250, 0.24)", bg: "#0a0914", surface: "rgba(21, 19, 38, 0.92)", surface2: "rgba(31, 28, 56, 0.97)", border: "rgba(167, 139, 250, 0.24)" },
+  { id: "g12", from: "#ec4899", to: "#fb7185", text: "#ffffff", soft: "rgba(236, 72, 153, 0.24)", bg: "#12080d", surface: "rgba(34, 15, 25, 0.92)", surface2: "rgba(49, 22, 36, 0.97)", border: "rgba(251, 113, 133, 0.24)" },
+  { id: "g13", from: "#9d174d", to: "#f43f5e", text: "#ffffff", soft: "rgba(244, 63, 94, 0.24)", bg: "#12070d", surface: "rgba(33, 14, 24, 0.92)", surface2: "rgba(48, 21, 35, 0.97)", border: "rgba(244, 63, 94, 0.24)" },
+  { id: "g14", from: "#a855f7", to: "#ec4899", text: "#ffffff", soft: "rgba(168, 85, 247, 0.24)", bg: "#100814", surface: "rgba(30, 15, 38, 0.92)", surface2: "rgba(44, 22, 55, 0.97)", border: "rgba(192, 132, 252, 0.24)" },
+  { id: "g15", from: "#2563eb", to: "#38bdf8", text: "#ffffff", soft: "rgba(37, 99, 235, 0.25)", bg: "#070c14", surface: "rgba(14, 23, 38, 0.92)", surface2: "rgba(21, 34, 56, 0.97)", border: "rgba(56, 189, 248, 0.24)" },
+  { id: "g16", from: "#7c3aed", to: "#60a5fa", text: "#ffffff", soft: "rgba(124, 58, 237, 0.24)", bg: "#090b14", surface: "rgba(18, 21, 38, 0.92)", surface2: "rgba(27, 31, 56, 0.97)", border: "rgba(129, 140, 248, 0.24)" }
 ];
 
 const I18N = {
@@ -25,18 +25,21 @@ const I18N = {
     nav_day: "День",
     nav_week: "Неделя",
     nav_schedule: "Расписание",
-    nav_backlog: "Задачи",
+    nav_shopping: "Покупки",
     nav_settings: "Настройки",
     today: "Сегодня",
     done_for_day: "Выполнено за день",
     no_events_day: "На этот день дел нет",
     free_day: "Свободно",
     add_task_short: "+ Дело",
-    backlog_title: "Задачи без даты",
-    backlog_subtitle: "Список дел для разбора и планирования",
-    backlog_placeholder: "Быстрая задача без даты и времени",
-    backlog_empty: "Список задач пуст",
+    shopping_title: "Список покупок",
+    shopping_subtitle: "Отмечай купленное или добавляй новое",
+    shopping_placeholder: "Что купить (например: вода, рис, курица)",
+    shopping_qty_placeholder: "Кол-во / цена",
+    shopping_empty: "Список покупок пока пуст",
     btn_add: "Добавить",
+    btn_clear_bought: "Убрать купленное",
+    bought_removed: "Купленные позиции убраны",
     week_title: "Неделя",
     schedule_title: "Расписание",
     schedule_subtitle: "Закинь своё расписание текстом, фото или по дням недели",
@@ -55,8 +58,8 @@ const I18N = {
     btn_another_photo: "Другое фото",
     btn_apply_photo_sched: "Закинуть в день",
     schedule_empty: "На этот день в расписании пока пусто",
-    to_tasks_btn: "В задачи",
-    added_to_tasks: "Добавлено в задачи на {date}",
+    to_tasks_btn: "В день",
+    added_to_tasks: "Добавлено на {date}",
     new_sched_item: "Новый пункт расписания",
     edit_sched_item: "Редактировать пункт",
     lbl_sched_title: "Название / предмет / событие",
@@ -77,21 +80,21 @@ const I18N = {
     lbl_profile_name: "Название профиля",
     settings_title: "Настройки",
     settings_subtitle: "Оформление, язык и данные приложения",
-    lbl_theme: "Градиент темы",
-    desc_theme: "Выбери стиль кнопок и акцентов",
+    lbl_theme: "Тема и градиент",
+    desc_theme: "Меняет фон, карточки, свечение и акценты",
     lbl_auto_photo: "Автозапись по фото",
     desc_auto_photo: "Сразу записывать распознанные строки с фото в расписание",
     lbl_language: "Язык интерфейса",
     lbl_reset_data: "Сбросить все данные",
-    desc_reset_data: "Удалит задачи, расписание и профили в браузере",
+    desc_reset_data: "Удалит задачи, покупки, расписание и профили",
     btn_reset: "Сбросить",
     confirm_reset: "Сбросить все данные планировщика?",
     default_profile: "Моё",
     cat_all: "Все",
-    cat_study: "Учёба / Занятия",
-    cat_work: "Тренировки",
-    cat_health: "Визиты / Врачи",
-    cat_home: "Дом / Личное",
+    cat_study: "Учёба",
+    cat_work: "Зал",
+    cat_health: "Визиты",
+    cat_home: "Личное",
     weekdays_short: ["вс", "пн", "вт", "ср", "чт", "пт", "сб"],
     weekdays_mon: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
     months_gen: [
@@ -104,18 +107,21 @@ const I18N = {
     nav_day: "День",
     nav_week: "Тиждень",
     nav_schedule: "Розклад",
-    nav_backlog: "Завдання",
+    nav_shopping: "Покупки",
     nav_settings: "Налаштування",
     today: "Сьогодні",
     done_for_day: "Виконано за день",
     no_events_day: "На цей день подій немає",
     free_day: "Вільно",
     add_task_short: "+ Справа",
-    backlog_title: "Завдання без дати",
-    backlog_subtitle: "Список справ для розбору та планування",
-    backlog_placeholder: "Швидке завдання без дати і часу",
-    backlog_empty: "Список завдань порожній",
+    shopping_title: "Список покупок",
+    shopping_subtitle: "Відмічай куплене або додавай нове",
+    shopping_placeholder: "Що купити (наприклад: вода, рис, курка)",
+    shopping_qty_placeholder: "К-сть / ціна",
+    shopping_empty: "Список покупок поки порожній",
     btn_add: "Додати",
+    btn_clear_bought: "Прибрати куплене",
+    bought_removed: "Куплені позиції прибрано",
     week_title: "Тиждень",
     schedule_title: "Розклад",
     schedule_subtitle: "Закинь свій розклад текстом, фото або по днях тижня",
@@ -134,8 +140,8 @@ const I18N = {
     btn_another_photo: "Інше фото",
     btn_apply_photo_sched: "Закинути у день",
     schedule_empty: "На цей день у розкладі поки порожньо",
-    to_tasks_btn: "У завдання",
-    added_to_tasks: "Додано до завдань на {date}",
+    to_tasks_btn: "У день",
+    added_to_tasks: "Додано на {date}",
     new_sched_item: "Новий пункт розкладу",
     edit_sched_item: "Редагувати пункт",
     lbl_sched_title: "Назва / предмет / подія",
@@ -156,21 +162,21 @@ const I18N = {
     lbl_profile_name: "Назва профілю",
     settings_title: "Налаштування",
     settings_subtitle: "Оформлення, мова та дані застосунку",
-    lbl_theme: "Градієнт теми",
-    desc_theme: "Обери стиль кнопок та акцентів",
+    lbl_theme: "Тема та градієнт",
+    desc_theme: "Змінює фон, картки, сяйво та акценти",
     lbl_auto_photo: "Автозапис за фото",
     desc_auto_photo: "Одразу записувати розпізнані рядки з фото у розклад",
     lbl_language: "Мова інтерфейсу",
     lbl_reset_data: "Скинути всі дані",
-    desc_reset_data: "Видалить завдання, розклад та профілі в браузері",
+    desc_reset_data: "Видалить завдання, покупки, розклад та профілі",
     btn_reset: "Скинути",
     confirm_reset: "Скинути всі дані планувальника?",
     default_profile: "Моє",
     cat_all: "Усі",
-    cat_study: "Навчання / Заняття",
-    cat_work: "Тренування",
-    cat_health: "Візити / Лікарі",
-    cat_home: "Дім / Особисте",
+    cat_study: "Навчання",
+    cat_work: "Зал",
+    cat_health: "Візити",
+    cat_home: "Особисте",
     weekdays_short: ["нд", "пн", "вт", "ср", "чт", "пт", "сб"],
     weekdays_mon: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Нд"],
     months_gen: [
@@ -181,7 +187,7 @@ const I18N = {
 };
 
 const CATEGORY_KEYS = ["all", "study", "work", "health", "home"];
-const VALID_TABS = ["day", "week", "schedule", "backlog", "settings"];
+const VALID_TABS = ["day", "week", "schedule", "shopping", "settings"];
 
 function pad2(n) {
   return String(n).padStart(2, "0");
@@ -227,7 +233,8 @@ function createDefaultState(lang = "ru") {
     activeCategory: "all",
     profiles: [{ id: pid, name: dict.default_profile }],
     tasks: [],
-    schedule: []
+    schedule: [],
+    shopping: []
   };
 }
 
@@ -245,7 +252,7 @@ function loadState() {
       ? parsed.activeProfileId
       : profiles[0].id;
     const themeId = GRADIENT_THEMES.some((g) => g.id === parsed.themeId) ? parsed.themeId : "g01";
-    const mappedTab = parsed.tab === "month" ? "schedule" : parsed.tab;
+    const mappedTab = parsed.tab === "backlog" ? "shopping" : (parsed.tab === "month" ? "schedule" : parsed.tab);
     return {
       lang,
       themeId,
@@ -256,7 +263,8 @@ function loadState() {
       activeCategory: CATEGORY_KEYS.includes(parsed.activeCategory) ? parsed.activeCategory : "all",
       profiles,
       tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
-      schedule: Array.isArray(parsed.schedule) ? parsed.schedule : []
+      schedule: Array.isArray(parsed.schedule) ? parsed.schedule : [],
+      shopping: Array.isArray(parsed.shopping) ? parsed.shopping : []
     };
   } catch {
     return createDefaultState("ru");
@@ -292,11 +300,18 @@ function saveState() {
 function applyTheme() {
   const g = GRADIENT_THEMES.find((item) => item.id === state.themeId) || GRADIENT_THEMES[0];
   const root = document.documentElement;
+  root.style.setProperty("--bg", g.bg);
+  root.style.setProperty("--surface", g.surface);
+  root.style.setProperty("--surface-2", g.surface2);
+  root.style.setProperty("--border", g.border);
+  root.style.setProperty("--border-strong", g.to);
   root.style.setProperty("--grad-from", g.from);
   root.style.setProperty("--grad-to", g.to);
   root.style.setProperty("--grad-text", g.text);
   root.style.setProperty("--accent", g.to);
   root.style.setProperty("--accent-soft", g.soft);
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", g.bg);
 }
 
 function syncDefaultProfileNameOnLangSwitch(prevLang, nextLang) {
@@ -337,6 +352,10 @@ function getProfileTasks() {
 
 function getProfileSchedule() {
   return state.schedule.filter((item) => item.profileId === state.activeProfileId);
+}
+
+function getProfileShopping() {
+  return state.shopping.filter((item) => item.profileId === state.activeProfileId);
 }
 
 function filterByCategory(list) {
@@ -449,7 +468,7 @@ function renderChrome() {
 
   const catBar = document.getElementById("categoryBar");
   catBar.innerHTML = "";
-  const showCats = state.tab !== "schedule" && state.tab !== "settings";
+  const showCats = state.tab === "day" || state.tab === "week";
   catBar.classList.toggle("hidden", !showCats);
 
   if (showCats) {
@@ -469,7 +488,7 @@ function renderChrome() {
 
   const showDateNav = state.tab === "day" || state.tab === "week" || state.tab === "schedule";
   document.getElementById("dateNavControls").classList.toggle("hidden", !showDateNav);
-  document.getElementById("fabAddBtn").classList.toggle("hidden", state.tab === "settings");
+  document.getElementById("fabAddBtn").classList.toggle("hidden", state.tab === "settings" || state.tab === "shopping");
 }
 
 function renderDayView(main) {
@@ -779,60 +798,129 @@ function renderScheduleView(main) {
   });
 }
 
-function renderBacklogView(main) {
-  document.getElementById("viewTitle").textContent = t("backlog_title");
-  document.getElementById("viewSubtitle").textContent = t("backlog_subtitle");
+function renderShoppingView(main) {
+  document.getElementById("viewTitle").textContent = t("shopping_title");
+  document.getElementById("viewSubtitle").textContent = t("shopping_subtitle");
+
+  const formCard = document.createElement("div");
+  formCard.className = "card anim-item";
 
   const form = document.createElement("form");
-  form.className = "quick-add-form anim-item";
+  form.className = "shopping-form";
 
-  const input = document.createElement("input");
-  input.type = "text";
-  input.className = "input";
-  input.placeholder = t("backlog_placeholder");
-  input.required = true;
+  const titleInput = document.createElement("input");
+  titleInput.type = "text";
+  titleInput.className = "input";
+  titleInput.placeholder = t("shopping_placeholder");
+  titleInput.required = true;
 
-  const btn = document.createElement("button");
-  btn.type = "submit";
-  btn.className = "btn-primary";
-  btn.textContent = t("btn_add");
+  const qtyInput = document.createElement("input");
+  qtyInput.type = "text";
+  qtyInput.className = "input shopping-qty";
+  qtyInput.placeholder = t("shopping_qty_placeholder");
 
-  form.appendChild(input);
-  form.appendChild(btn);
+  const addBtn = document.createElement("button");
+  addBtn.type = "submit";
+  addBtn.className = "btn-primary";
+  addBtn.textContent = t("btn_add");
+
+  form.appendChild(titleInput);
+  form.appendChild(qtyInput);
+  form.appendChild(addBtn);
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const val = input.value.trim();
-    if (!val) return;
-    state.tasks.push({
-      id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    const title = titleInput.value.trim();
+    if (!title) return;
+    state.shopping.unshift({
+      id: "sh_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
       profileId: state.activeProfileId,
-      title: val,
-      date: "",
-      time: "",
-      category: state.activeCategory === "all" ? "home" : state.activeCategory,
-      notes: "",
-      done: false
+      title,
+      qty: qtyInput.value.trim(),
+      bought: false
     });
     saveState();
     render();
   });
 
-  main.appendChild(form);
+  formCard.appendChild(form);
+  main.appendChild(formCard);
 
-  const backlogItems = filterByCategory(
-    getProfileTasks().filter((item) => !item.date)
-  );
+  const items = getProfileShopping();
+  const boughtCount = items.filter((i) => i.bought).length;
 
-  if (!backlogItems.length) {
+  if (boughtCount > 0) {
+    const bar = document.createElement("div");
+    bar.className = "shopping-toolbar anim-item";
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "btn-secondary";
+    clearBtn.textContent = `${t("btn_clear_bought")} (${boughtCount})`;
+    clearBtn.addEventListener("click", () => {
+      state.shopping = state.shopping.filter((i) => !(i.profileId === state.activeProfileId && i.bought));
+      saveState();
+      render();
+      showToast(t("bought_removed"));
+    });
+    bar.appendChild(clearBtn);
+    main.appendChild(bar);
+  }
+
+  if (!items.length) {
     const empty = document.createElement("div");
     empty.className = "empty-box anim-item";
-    empty.textContent = t("backlog_empty");
+    empty.textContent = t("shopping_empty");
     main.appendChild(empty);
     return;
   }
 
-  backlogItems.forEach((task, idx) => renderTaskRow(task, main, idx));
+  items.forEach((item, idx) => {
+    const row = document.createElement("div");
+    row.className = "task-item anim-item" + (item.bought ? " done" : "");
+    row.style.animationDelay = `${Math.min(idx * 30, 180)}ms`;
+
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.className = "task-check";
+    cb.checked = Boolean(item.bought);
+    cb.addEventListener("change", () => {
+      item.bought = cb.checked;
+      saveState();
+      render();
+    });
+
+    const body = document.createElement("div");
+    body.className = "task-body";
+
+    const title = document.createElement("div");
+    title.className = "task-title";
+    title.textContent = item.title;
+    body.appendChild(title);
+
+    if (item.qty) {
+      const meta = document.createElement("div");
+      meta.className = "task-meta";
+      const qSpan = document.createElement("span");
+      qSpan.textContent = item.qty;
+      meta.appendChild(qSpan);
+      body.appendChild(meta);
+    }
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "icon-btn";
+    delBtn.textContent = "✕";
+    delBtn.addEventListener("click", () => {
+      state.shopping = state.shopping.filter((x) => x.id !== item.id);
+      saveState();
+      render();
+    });
+
+    row.appendChild(cb);
+    row.appendChild(body);
+    row.appendChild(delBtn);
+    main.appendChild(row);
+  });
 }
 
 function renderSettingsView(main) {
@@ -940,7 +1028,7 @@ function render() {
   if (state.tab === "day") renderDayView(main);
   else if (state.tab === "week") renderWeekView(main);
   else if (state.tab === "schedule") renderScheduleView(main);
-  else if (state.tab === "backlog") renderBacklogView(main);
+  else if (state.tab === "shopping") renderShoppingView(main);
   else if (state.tab === "settings") renderSettingsView(main);
 }
 
